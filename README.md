@@ -24,11 +24,11 @@ Autres commandes :
 
 ## Déploiement
 
-Le site est hébergé sur **Vercel** (projet `inescherif`) et publié sur https://inescherif.ca.
+Le site est hébergé sur **Vercel** (projet `inescherif`) et publié sur https://inescherif.vercel.app.
 
 - Chaque `git push` sur la branche `main` du dépôt GitHub `HoussemCherif/Inescherif` redéploie le site automatiquement (Vercel lance `npm run build` et publie `dist/`).
 - Déploiement manuel depuis ce dossier : `npx vercel deploy --prod`.
-- DNS (chez Hostinger, zone `inescherif.ca`) : `A @ → 216.198.79.1` et `64.29.17.1`, `CNAME www → cee82ebe8b463abc.vercel-dns-017.com`. Le certificat HTTPS est géré par Vercel.
+- Le domaine `inescherif.ca` est rattaché à un autre projet Vercel (`v0-vacant-spaces-website`, dépôt `HoussemCherif/v0-ee-ee-website`). Pour le rendre à ce site, rattachez `inescherif.ca` et `www.inescherif.ca` au projet `inescherif` dans Vercel, puis mettez à jour le CNAME `www` chez Hostinger avec la valeur que Vercel recommande pour ce projet.
 
 ## Paramètres de vérification (URL)
 
