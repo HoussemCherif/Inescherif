@@ -22,6 +22,14 @@ Autres commandes :
 | `npm run preview` | Sert `dist/` sur http://localhost:4173 |
 | `npm run build:single` | Build + version **monofichier** dans `dist-single/index.html` (s'ouvre directement dans le navigateur) et `dist-single/fragment.html` (sans `<html>/<head>/<body>`, à intégrer dans une page hôte) |
 
+## Déploiement
+
+Le site est hébergé sur **Vercel** (projet `inescherif`) et publié sur https://inescherif.ca.
+
+- Chaque `git push` sur la branche `main` du dépôt GitHub `HoussemCherif/Inescherif` redéploie le site automatiquement (Vercel lance `npm run build` et publie `dist/`).
+- Déploiement manuel depuis ce dossier : `npx vercel deploy --prod`.
+- DNS (chez Hostinger, zone `inescherif.ca`) : `A @ → 216.198.79.1` et `64.29.17.1`, `CNAME www → cee82ebe8b463abc.vercel-dns-017.com`. Le certificat HTTPS est géré par Vercel.
+
 ## Paramètres de vérification (URL)
 
 | Paramètre | Effet |
