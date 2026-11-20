@@ -1,4 +1,5 @@
 import './style.css';
+import './sections';
 import { LichenScene } from './scene/LichenScene';
 import { renderFallback } from './scene/fallback2d';
 import type { TierName } from './scene/quality';

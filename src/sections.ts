@@ -1,0 +1,100 @@
+/**
+ * Sections de contenu : apparition au défilement et agrandissement des photographies.
+ * Sans JavaScript, tout reste visible et chaque vignette est une simple image.
+ */
+
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- Apparition au défilement ---------- */
+
+const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+if (motionQuery.matches || !('IntersectionObserver' in window)) {
+  revealTargets.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+  );
+  revealTargets.forEach((el) => revealObserver.observe(el));
+}
+
+/* ---------- Agrandissement (boîte de dialogue native) ---------- */
+
+const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+const shots = [...document.querySelectorAll<HTMLButtonElement>('[data-shot]')];
+
+if (dialog && shots.length && typeof dialog.showModal === 'function') {
+  const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+  const count = dialog.querySelector<HTMLElement>('[data-lightbox-count]')!;
+  const title = dialog.querySelector<HTMLElement>('[data-lightbox-title]')!;
+  let index = 0;
+  let opener: HTMLButtonElement | null = null;
+
+  const show = (next: number): void => {
+    index = (next + shots.length) % shots.length;
+    const shot = shots[index];
+    const thumb = shot.querySelector('img');
+    // La vignette (déjà chargée) s'affiche aussitôt, la grande version la remplace dès qu'elle arrive.
+    if (thumb) img.src = thumb.currentSrc || thumb.src;
+    img.alt = thumb?.alt ?? '';
+    const full = new Image();
+    full.decoding = 'async';
+    full.onload = () => {
+      if (shots[index] === shot) img.src = full.src;
+    };
+    full.src = shot.dataset.full ?? '';
+    count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+    title.textContent = shot.dataset.title ?? '';
+  };
+
+  shots.forEach((shot, i) =>
+    shot.addEventListener('click', () => {
+      opener = shot;
+      show(i);
+      dialog.showModal();
+      document.documentElement.dataset.lightboxOpen = '';
+    }),
+  );
+
+  dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
+  dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+  dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
+
+  // Clic sur le fond (hors de l'image et des boutons) : fermeture.
+  dialog.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    if (target === dialog || target.classList.contains('lightbox__figure')) dialog.close();
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    else if (event.key === 'ArrowRight') show(index + 1);
+  });
+
+  // Balayage horizontal sur écran tactile.
+  let touchX: number | null = null;
+  dialog.addEventListener('touchstart', (event) => (touchX = event.touches[0]?.clientX ?? null), { passive: true });
+  dialog.addEventListener(
+    'touchend',
+    (event) => {
+      if (touchX === null) return;
+      const dx = (event.changedTouches[0]?.clientX ?? touchX) - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+    },
+    { passive: true },
+  );
+
+  dialog.addEventListener('close', () => {
+    delete document.documentElement.dataset.lightboxOpen;
+    img.removeAttribute('src');
+    opener?.focus({ preventScroll: true });
+  });
+}

@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" /></noscript>
     <!-- Écran de chargement : retiré par src/main.ts dès la première image de la sculpture. Sans JavaScript, il ne s'affiche pas. -->
-    <script>document.documentElement.dataset.loading = '';</script>
+    <script>document.documentElement.dataset.loading = ''; document.documentElement.classList.add('js');</script>
     <!-- Styles du chargement en ligne : visibles avant la feuille de style principale (et en développement). -->
     <style>
       html { background: #000; }
@@ -65,13 +65,13 @@
         <nav class="nav" id="nav-principale" aria-label="Navigation principale" data-menu>
           <ul class="nav__list">
             <li style="--i: 0"><a href="#accueil" aria-current="page">Accueil</a></li>
-            <li style="--i: 1"><a href="#vue-ensemble">Vue d'ensemble</a></li>
-            <li style="--i: 2"><a href="#photographies" data-placeholder="photographies">Photographies macroscopiques</a></li>
+            <li style="--i: 1"><a href="#presentation">Présentation</a></li>
+            <li style="--i: 2"><a href="#photographies">Photographies macroscopiques</a></li>
             <li style="--i: 3"><a href="#carnet" data-placeholder="carnet">Carnet de croquis</a></li>
-            <li style="--i: 4"><a href="#maquettes" data-placeholder="maquettes">Maquettes</a></li>
-            <li style="--i: 5"><a href="#materiaux" data-placeholder="materiaux">Matériaux vivants</a></li>
-            <li style="--i: 6"><a href="#a-propos" data-placeholder="a-propos">À propos</a></li>
-            <li style="--i: 7" class="nav__contact"><a href="#contact" data-placeholder="contact">Contact</a></li>
+            <li style="--i: 4"><a href="#maquettes">Maquettes</a></li>
+            <li style="--i: 5"><a href="#materiaux">Matériaux vivants</a></li>
+            <li style="--i: 6"><a href="#a-propos">À propos</a></li>
+            <li style="--i: 7" class="nav__contact"><a href="#contact">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -93,22 +93,23 @@
           Le projet ouvre de nouvelles perspectives pour l'art, le design et l'architecture.
         </p>
 
-        <a class="scroll-cue" href="#vue-ensemble" aria-label="Défiler vers la vue d'ensemble">
+        <a class="scroll-cue" href="#presentation" aria-label="Défiler vers la présentation">
           <svg viewBox="0 0 44 80" aria-hidden="true" focusable="false"><path d="M22 1v77M3 59l19 19 19-19" /></svg>
         </a>
         <noscript><p class="noscript">La sculpture animée nécessite JavaScript.</p></noscript>
       </section>
 
       <!--
-        Deuxième section : vue d'ensemble. Vidéo macro d'un lichen en boîte de Petri en fond plein écran
+        Présentation. Vidéo macro d'un lichen en boîte de Petri en fond plein écran
         (muette, en boucle, lue seulement quand la section est visible), textes repris de l'ancien site.
       -->
-      <section class="overview" id="vue-ensemble" aria-labelledby="vue-ensemble-titre" data-overview>
+      <section class="overview" id="presentation" aria-labelledby="presentation-titre" data-overview>
         <video class="overview__video" src="/media/vue-ensemble.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
         <div class="overview__shade" aria-hidden="true"></div>
 
         <div class="overview__content">
-          <h2 class="overview__title" id="vue-ensemble-titre">Vue d’ensemble</h2>
+          <p class="section-index" aria-hidden="true">01</p>
+          <h2 class="overview__title" id="presentation-titre">Présentation</h2>
           <span class="overview__rule" aria-hidden="true"></span>
 
           <div class="overview__grid">
@@ -129,39 +130,178 @@
           </div>
         </div>
       </section>
+
+      <!-- Photographies macroscopiques : grille, agrandissement au clic (boîte de dialogue en bas de page). -->
+      <section class="section" id="photographies" aria-labelledby="photographies-titre">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">02</p>
+          <h2 class="section-head__title" id="photographies-titre">Photographies macroscopiques</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+          <p class="section-head__intro">
+            Collection de macro-photographies révélant les textures, formes et structures complexes des lichens.
+          </p>
+        </header>
+
+        <ul class="shots" role="list">
+            <li class="shot shot--wide" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/cladonia-ochrochlora.jpg" data-title="Cladonia ochrochlora" aria-label="Agrandir : Cladonia ochrochlora">
+                <img class="shot__img" src="/images/macro/cladonia-ochrochlora-m.jpg" srcset="/images/macro/cladonia-ochrochlora-m.jpg 900w, /images/macro/cladonia-ochrochlora.jpg 2000w" sizes="(max-width: 1024px) 100vw, 66vw" alt="Cladonia ochrochlora : lichen vert vif aux structures en coupe" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">01</span> Cladonia ochrochlora</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/phaeophyscia-rubropulchra.jpg" data-title="Phaeophyscia rubropulchra" aria-label="Agrandir : Phaeophyscia rubropulchra">
+                <img class="shot__img" src="/images/macro/phaeophyscia-rubropulchra-m.jpg" srcset="/images/macro/phaeophyscia-rubropulchra-m.jpg 900w, /images/macro/phaeophyscia-rubropulchra.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Phaeophyscia rubropulchra : thalle orangé parmi d'autres lichens sur écorce" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">02</span> Phaeophyscia rubropulchra</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris.jpg" data-title="Lichen foliacé gris" aria-label="Agrandir : Lichen foliacé gris">
+                <img class="shot__img" src="/images/macro/foliace-gris-m.jpg" srcset="/images/macro/foliace-gris-m.jpg 900w, /images/macro/foliace-gris.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé gris avec de la mousse, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">03</span> Lichen foliacé gris</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/beige-orange.jpg" data-title="Lichen beige et orange" aria-label="Agrandir : Lichen beige et orange">
+                <img class="shot__img" src="/images/macro/beige-orange-m.jpg" srcset="/images/macro/beige-orange-m.jpg 900w, /images/macro/beige-orange.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen beige et orange sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">04</span> Lichen beige et orange</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-gris.jpg" data-title="Lichen jaune et gris" aria-label="Agrandir : Lichen jaune et gris">
+                <img class="shot__img" src="/images/macro/jaune-gris-m.jpg" srcset="/images/macro/jaune-gris-m.jpg 900w, /images/macro/jaune-gris.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen aux apothécies orange et grises, détail macro" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">05</span> Lichen jaune et gris</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/brun-texture.jpg" data-title="Lichen brun texturé" aria-label="Agrandir : Lichen brun texturé">
+                <img class="shot__img" src="/images/macro/brun-texture-m.jpg" srcset="/images/macro/brun-texture-m.jpg 900w, /images/macro/brun-texture.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen brun à la texture granulaire, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">06</span> Lichen brun texturé</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-foliace.jpg" data-title="Lichen jaune foliacé" aria-label="Agrandir : Lichen jaune foliacé">
+                <img class="shot__img" src="/images/macro/jaune-foliace-m.jpg" srcset="/images/macro/jaune-foliace-m.jpg 900w, /images/macro/jaune-foliace.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen jaune foliacé sur écorce" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">07</span> Lichen jaune foliacé</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-gris-ecorce.jpg" data-title="Lichen vert-gris sur écorce" aria-label="Agrandir : Lichen vert-gris sur écorce">
+                <img class="shot__img" src="/images/macro/vert-gris-ecorce-m.jpg" srcset="/images/macro/vert-gris-ecorce-m.jpg 900w, /images/macro/vert-gris-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert-gris sur écorce" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">08</span> Lichen vert-gris sur écorce</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/brun-cristallin.jpg" data-title="Lichen brun sur cristaux" aria-label="Agrandir : Lichen brun sur cristaux">
+                <img class="shot__img" src="/images/macro/brun-cristallin-m.jpg" srcset="/images/macro/brun-cristallin-m.jpg 900w, /images/macro/brun-cristallin.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen brun sur une surface cristalline blanche" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">09</span> Lichen brun sur cristaux</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-vert-ecorce.jpg" data-title="Lichen jaune-vert sur écorce" aria-label="Agrandir : Lichen jaune-vert sur écorce">
+                <img class="shot__img" src="/images/macro/jaune-vert-ecorce-m.jpg" srcset="/images/macro/jaune-vert-ecorce-m.jpg 900w, /images/macro/jaune-vert-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen jaune-vert sur écorce texturée" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">10</span> Lichen jaune-vert sur écorce</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-foliace.jpg" data-title="Lichen vert foliacé" aria-label="Agrandir : Lichen vert foliacé">
+                <img class="shot__img" src="/images/macro/vert-foliace-m.jpg" srcset="/images/macro/vert-foliace-m.jpg 900w, /images/macro/vert-foliace.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert foliacé sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">11</span> Lichen vert foliacé</span>
+              </button>
+            </li>
+        </ul>
+      </section>
+
+      <!-- Expérimentations : maquette (prototype 3D) et matériaux vivants (essai de culture). -->
+      <section class="section" id="experimentations" aria-labelledby="experimentations-titre">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">03</p>
+          <h2 class="section-head__title" id="experimentations-titre">Expérimentations</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </header>
+
+        <div class="works">
+          <article class="work" id="maquettes" data-reveal>
+            <div class="work__media work__media--render">
+              <img src="/images/prototype-01.jpg" alt="Prototype 01 : structure arborescente inspirée du lichen, modélisée en 3D, posée sur un socle" width="413" height="294" loading="lazy" decoding="async" />
+            </div>
+            <p class="work__kicker">Maquettes · Modélisation 3D</p>
+            <h3 class="work__title">Prototype 01</h3>
+          </article>
+
+          <article class="work" id="materiaux" data-reveal>
+            <div class="work__media">
+              <img src="/images/essai-culture-01.jpg" alt="Essai de culture 01 : fragments de lichen en culture dans une boîte de Petri" width="998" height="1200" loading="lazy" decoding="async" />
+            </div>
+            <p class="work__kicker">Matériaux vivants · Culture</p>
+            <h3 class="work__title">Essai de culture 01</h3>
+          </article>
+        </div>
+      </section>
     </main>
 
-    <footer class="site-footer">
-      <!-- Icônes : Tabler Icons (MIT), https://tabler.io/icons -->
-      <ul class="social" aria-label="Réseaux sociaux">
-        <li>
-          <a href="#" data-placeholder="instagram" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M16.5 7.5v.01" /></svg>
-          </a>
-        </li>
-        <li>
-          <a href="#" data-placeholder="x" aria-label="X">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4l11.733 16h4.267l-11.733 -16z" /><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" /></svg>
-          </a>
-        </li>
-        <li>
-          <a href="#" data-placeholder="facebook" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" /></svg>
-          </a>
-        </li>
-        <li>
-          <a href="#" data-placeholder="youtube" aria-label="YouTube">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 8a4 4 0 0 1 4 -4h12a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v-8z" /><path d="M10 9l5 3l-5 3z" /></svg>
-          </a>
-        </li>
-        <li>
-          <a href="#" data-placeholder="linkedin" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg>
-          </a>
-        </li>
-      </ul>
-      <p>Ce site est réalisé par <a href="https://houssemcherif.com" target="_blank" rel="noopener">Houssem Cherif</a></p>
+    <!-- Pied de page : à propos et coordonnées (repris de l'ancienne page Contact). -->
+    <footer class="site-footer" id="contact" aria-labelledby="contact-titre">
+      <div class="footer__top" data-reveal>
+        <p class="section-index" aria-hidden="true">04</p>
+        <h2 class="footer__title" id="contact-titre">Contact</h2>
+        <a class="footer__mail" href="mailto:inescherifdesign@gmail.com">inescherifdesign@gmail.com</a>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__about" id="a-propos">
+          <img class="footer__photo" src="/images/ines-cherif.jpg" alt="Portrait d'Ines Cherif" width="513" height="600" loading="lazy" decoding="async" />
+          <div>
+            <p class="footer__name">Ines Cherif</p>
+            <p class="footer__role">Recherche-création · UQAM</p>
+          </div>
+        </div>
+
+        <dl class="footer__details">
+          <div>
+            <dt>Téléphone</dt>
+            <dd><a href="tel:+14385403954">+1 (438) 540-3954</a></dd>
+          </div>
+          <div>
+            <dt>Courriel</dt>
+            <dd><a href="mailto:inescherifdesign@gmail.com">inescherifdesign@gmail.com</a></dd>
+          </div>
+        </dl>
+
+        <nav class="footer__nav" aria-label="Plan du site">
+          <p class="footer__label">Explorer</p>
+          <ul>
+            <li><a href="#presentation">Présentation</a></li>
+            <li><a href="#photographies">Photographies macroscopiques</a></li>
+            <li><a href="#maquettes">Maquettes</a></li>
+            <li><a href="#materiaux">Matériaux vivants</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Ines Cherif — Tous droits réservés</p>
+        <p>Site réalisé par <a href="https://houssemcherif.com" target="_blank" rel="noopener">Houssem Cherif</a></p>
+      </div>
     </footer>
+
+    <!-- Agrandissement des photographies (boîte de dialogue native : Échap ferme, le focus reste dedans). -->
+    <dialog class="lightbox" aria-label="Photographie agrandie" data-lightbox>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" alt="" data-lightbox-img />
+        <figcaption class="lightbox__caption"><span class="lightbox__count" data-lightbox-count></span> <span data-lightbox-title></span></figcaption>
+      </figure>
+      <!-- Icônes : Tabler Icons (MIT) x, chevron-left, chevron-right -->
+      <button class="lightbox__btn lightbox__btn--close" type="button" aria-label="Fermer" data-lightbox-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+      </button>
+      <button class="lightbox__btn lightbox__btn--prev" type="button" aria-label="Photographie précédente" data-lightbox-prev>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6l6 6" /></svg>
+      </button>
+      <button class="lightbox__btn lightbox__btn--next" type="button" aria-label="Photographie suivante" data-lightbox-next>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6l-6 6" /></svg>
+      </button>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

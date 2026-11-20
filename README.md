@@ -65,7 +65,11 @@ scripts/inline-build.mjs   Production de la version monofichier
 
 ## Performance et accessibilité
 
-- Deuxième section : « Vue d'ensemble » (ancre `#vue-ensemble`, reliée à la navigation et à la flèche du hero). Vidéo macro d'un lichen en boîte de Petri (`public/media/vue-ensemble.mp4`, reprise de l'ancien site v0) en fond plein écran, muette et en boucle, assombrie par un dégradé ; textes « Définition » et « Le projet de recherche-création ». La vidéo ne se télécharge qu'après l'affichage de la sculpture et ne se lit que lorsque la section est visible ; avec `prefers-reduced-motion`, elle reste sur sa première image. La version monofichier (`build:single`) n'embarque pas la vidéo : copiez `public/media/` à côté.
+- Section « Présentation » (`#presentation`, 01) : vidéo macro d'un lichen en boîte de Petri (`public/media/vue-ensemble.mp4`, reprise de l'ancien site v0) en fond plein écran, muette et en boucle ; textes « Définition » et « Le projet de recherche-création ». Téléchargée après l'affichage de la sculpture, lue seulement quand la section est visible, image fixe avec `prefers-reduced-motion`.
+- Section « Photographies macroscopiques » (`#photographies`, 02) : 11 macro-photographies de l'ancien site (`public/images/macro/`, version `-m` de 900 px pour la grille, 2000 px pour l'agrandissement). Clic → boîte de dialogue native (`<dialog>`) avec flèches, clavier (← → Échap) et balayage tactile (`src/sections.ts`).
+- Section « Expérimentations » (`#experimentations`, 03) : Prototype 01 (`#maquettes`) et Essai de culture 01 (`#materiaux`).
+- Pied de page « Contact » (`#contact`, `#a-propos`) : courriel en grand, portrait, téléphone, plan du site, mentions.
+- « Carnet de croquis » n'a pas encore de contenu : son lien reste un espace réservé (`data-placeholder`).
 - Écran de chargement (styles en ligne dans `index.html`) affiché dès le premier rendu, pendant le téléchargement du script et le calcul de la sculpture ; retiré par `reveal()` dans `src/main.ts` à la première image, la navigation apparaît alors avec l'assemblage.
 - Niveau choisi selon l'appareil (cœurs, mémoire, écran tactile, `saveData`, GPU logiciel) : 60 000 / 28 000 / 13 000 particules.
 - Ajustement dynamique : si le rendu passe sous ~44 images/s, la résolution puis la densité baissent (particules mélangées à la génération : la forme s'éclaircit uniformément, sans trou). Pas d'oscillation : une densité qui a posé problème n'est jamais retentée.
