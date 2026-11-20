@@ -39,8 +39,8 @@ function parseTier(value: string | null): TierName | undefined {
 const navInset = () => (header ? header.offsetHeight + 12 : 0);
 
 const hero = document.querySelector<HTMLElement>('.hero');
-const portrait = document.querySelector<HTMLElement>('[data-portrait]');
-const portraitVideo = portrait?.querySelector('video') ?? null;
+const overview = document.querySelector<HTMLElement>('[data-overview]');
+const overviewVideo = overview?.querySelector('video') ?? null;
 let heroVisible = true;
 
 /** Retire l'écran de chargement : la navigation apparaît et la sculpture s'assemble. */
@@ -48,7 +48,7 @@ function reveal(): void {
   delete document.documentElement.dataset.loading;
   document.getElementById('loader')?.setAttribute('aria-hidden', 'true');
   // La vidéo ne se télécharge qu'une fois la sculpture affichée : elle ne retarde pas l'ouverture.
-  if (portraitVideo && portraitVideo.preload === 'none') portraitVideo.preload = 'auto';
+  if (overviewVideo && overviewVideo.preload === 'none') overviewVideo.preload = 'metadata';
 }
 
 /** La sculpture ne tourne que si le premier écran est visible (batterie, fluidité du défilement). */
@@ -64,67 +64,25 @@ const heroObserver = new IntersectionObserver(([entry]) => {
 });
 if (hero) heroObserver.observe(hero);
 
-const soundButton = portrait?.querySelector<HTMLButtonElement>('[data-sound]') ?? null;
-const soundLabel = soundButton?.querySelector('[data-sound-label]') ?? null;
-/** Choix explicite du visiteur (bouton) ; null tant qu'il n'a rien choisi. */
-let soundChoice: boolean | null = null;
-
-/** Le visiteur a-t-il déjà cliqué, touché ou tapé au clavier sur la page ? (condition du son automatique) */
-const hasInteracted = () =>
-  (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ?? false;
-
-function setSound(on: boolean): void {
-  if (!portraitVideo) return;
-  portraitVideo.muted = !on;
-  soundButton?.setAttribute('aria-pressed', String(on));
-  if (soundLabel) soundLabel.textContent = on ? 'Couper le son' : 'Activer le son';
-}
-
-/** Lance la vidéo ; si le navigateur refuse le son, elle repart en muet (le bouton reste proposé). */
-function playPortrait(): void {
-  if (!portraitVideo) return;
-  portraitVideo.play().catch(() => {
-    if (portraitVideo.muted) return;
-    setSound(false);
-    portraitVideo.play().catch(() => {});
-  });
-}
-
 /**
- * Portrait : s'ouvre une seule fois à son arrivée à l'écran, puis se lit tant qu'il est visible.
- * Avec son si le visiteur a déjà interagi avec la page, sinon en muet avec le bouton « Activer le son ».
- * Avec le mouvement réduit, pas de lecture automatique : le bouton lance la vidéo.
+ * Vue d'ensemble : la vidéo de fond ne se lit que lorsque la section est à l'écran (batterie),
+ * et pas du tout avec le mouvement réduit (la première image reste affichée).
  */
-const portraitObserver = new IntersectionObserver(
+const overviewObserver = new IntersectionObserver(
   ([entry]) => {
-    if (!portrait || !portraitVideo) return;
+    if (!overview) return;
     if (entry.isIntersecting) {
-      portrait.classList.add('is-revealed');
-      if (portraitVideo.preload === 'none') portraitVideo.preload = 'auto';
-      if (soundChoice === null && hasInteracted()) setSound(true);
-      if (!motionQuery.matches || !portraitVideo.muted) playPortrait();
+      overview.classList.add('is-visible');
+      if (!overviewVideo) return;
+      if (overviewVideo.preload !== 'auto') overviewVideo.preload = 'auto';
+      if (!motionQuery.matches) overviewVideo.play().catch(() => {});
     } else {
-      portraitVideo.pause();
+      overviewVideo?.pause();
     }
   },
-  { threshold: 0.35 },
+  { threshold: 0.2 },
 );
-if (portrait) portraitObserver.observe(portrait);
-
-/** Bouton ou toucher sur le portrait : active ou coupe le son. En l'activant, la vidéo repart du début. */
-function toggleSound(): void {
-  if (!portraitVideo) return;
-  const on = portraitVideo.muted;
-  soundChoice = on;
-  setSound(on);
-  if (on) {
-    portraitVideo.currentTime = 0;
-    playPortrait();
-  }
-}
-
-soundButton?.addEventListener('click', toggleSound);
-portraitVideo?.addEventListener('click', toggleSound);
+if (overview) overviewObserver.observe(overview);
 
 function showFallback(): void {
   if (!stage) return;
@@ -211,7 +169,7 @@ requestAnimationFrame(() => setTimeout(boot, 0));
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     heroObserver.disconnect();
-    portraitObserver.disconnect();
+    overviewObserver.disconnect();
     scene?.destroy();
     disposeFallback?.();
     scene = null;

@@ -65,7 +65,7 @@
         <nav class="nav" id="nav-principale" aria-label="Navigation principale" data-menu>
           <ul class="nav__list">
             <li style="--i: 0"><a href="#accueil" aria-current="page">Accueil</a></li>
-            <li style="--i: 1"><a href="#vue-ensemble" data-placeholder="vue-ensemble">Vue d'ensemble</a></li>
+            <li style="--i: 1"><a href="#vue-ensemble">Vue d'ensemble</a></li>
             <li style="--i: 2"><a href="#photographies" data-placeholder="photographies">Photographies macroscopiques</a></li>
             <li style="--i: 3"><a href="#carnet" data-placeholder="carnet">Carnet de croquis</a></li>
             <li style="--i: 4"><a href="#maquettes" data-placeholder="maquettes">Maquettes</a></li>
@@ -93,30 +93,41 @@
           Le projet ouvre de nouvelles perspectives pour l'art, le design et l'architecture.
         </p>
 
-        <a class="scroll-cue" href="#portrait" aria-label="Défiler vers la suite">
+        <a class="scroll-cue" href="#vue-ensemble" aria-label="Défiler vers la vue d'ensemble">
           <svg viewBox="0 0 44 80" aria-hidden="true" focusable="false"><path d="M22 1v77M3 59l19 19 19-19" /></svg>
         </a>
         <noscript><p class="noscript">La sculpture animée nécessite JavaScript.</p></noscript>
       </section>
 
       <!--
-        Deuxième section : portrait vidéo.
-        Elle s'ouvre depuis une ligne blanche à son arrivée à l'écran, puis se lit en boucle.
-        Le son n'est possible qu'après un geste du visiteur (règle des navigateurs) : sinon, lecture muette et bouton « Activer le son ».
+        Deuxième section : vue d'ensemble. Vidéo macro d'un lichen en boîte de Petri en fond plein écran
+        (muette, en boucle, lue seulement quand la section est visible), textes repris de l'ancien site.
       -->
-      <section class="portrait-section" id="portrait" aria-label="Portrait">
-        <figure class="portrait" data-portrait>
-          <span class="portrait__line" aria-hidden="true"></span>
-          <div class="portrait__frame">
-            <video class="portrait__video" src="/media/lichen.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-label="Portrait vidéo"></video>
+      <section class="overview" id="vue-ensemble" aria-labelledby="vue-ensemble-titre" data-overview>
+        <video class="overview__video" src="/media/vue-ensemble.mp4" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+        <div class="overview__shade" aria-hidden="true"></div>
+
+        <div class="overview__content">
+          <h2 class="overview__title" id="vue-ensemble-titre">Vue d’ensemble</h2>
+          <span class="overview__rule" aria-hidden="true"></span>
+
+          <div class="overview__grid">
+            <div class="overview__block">
+              <h3 class="overview__label">Définition</h3>
+              <p>
+                Le lichen est un écosystème miniature composé d'un champignon et/ou d'une algue et/ou d'une
+                cyanobactérie, accompagné d'autres micro-organismes.
+              </p>
+            </div>
+            <div class="overview__block">
+              <h3 class="overview__label">Le projet de recherche-création</h3>
+              <p>
+                Ce projet s'inscrit dans une démarche transdisciplinaire qui interroge les frontières entre le vivant et
+                l'artificiel, entre l'observation scientifique et la création artistique.
+              </p>
+            </div>
           </div>
-          <!-- Icônes : Tabler Icons (MIT), volume-3 et volume -->
-          <button class="portrait__sound" type="button" aria-pressed="false" data-sound>
-            <svg class="portrait__icon portrait__icon--off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /><path d="M16 10l4 4m0 -4l-4 4" /></svg>
-            <svg class="portrait__icon portrait__icon--on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></svg>
-            <span data-sound-label>Activer le son</span>
-          </button>
-        </figure>
+        </div>
       </section>
     </main>
 
