@@ -175,6 +175,35 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-placeholder]').forEach((lin
   link.addEventListener('click', (event) => event.preventDefault());
 });
 
+/* Menu sur écran étroit : la ligne de huit rubriques devient un panneau plein écran. */
+const menu = document.querySelector<HTMLElement>('[data-menu]');
+const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const menuLabel = menuToggle?.querySelector('[data-menu-label]') ?? null;
+const wideNav = window.matchMedia('(min-width: 1280px)');
+
+function setMenu(open: boolean): void {
+  if (!menu || !menuToggle) return;
+  menu.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  if (menuLabel) menuLabel.textContent = open ? 'Fermer' : 'Menu';
+  if (open) document.documentElement.dataset.menuOpen = '';
+  else delete document.documentElement.dataset.menuOpen;
+}
+
+menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+menu?.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuToggle.focus();
+  }
+});
+wideNav.addEventListener('change', (event) => {
+  if (event.matches) setMenu(false);
+});
+
 // La génération de la sculpture bloque le fil principal un instant :
 // on laisse d'abord le navigateur afficher l'écran de chargement.
 requestAnimationFrame(() => setTimeout(boot, 0));

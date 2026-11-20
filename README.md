@@ -1,6 +1,6 @@
 # Sculpture de lichen — landing page
 
-Page d'accueil plein écran : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. Navigation minimaliste en haut à droite (réseaux sociaux + Architecture / Urbanisme / Conseil).
+Page d'accueil plein écran sur fond noir (projet **Lichexplor**) : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. En-tête « INES CHERIF » à gauche, huit rubriques en ligne à droite soulignées d'un trait blanc (menu plein écran sous 1280 px), grand titre LICHEXPLOR, texte d'intention en bas à droite.
 
 Stack : **Vite 7 + TypeScript + Three.js (r180)**, sans framework. Aucune image ni modèle 3D externe : tout est calculé dans le navigateur.
 

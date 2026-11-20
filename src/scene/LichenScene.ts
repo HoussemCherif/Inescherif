@@ -42,11 +42,17 @@ export interface LichenSceneOptions {
 }
 
 const FOV = 28;
-const SPIN_SPEED = 0.085; // rad/s, un tour complet ≈ 74 s
+/**
+ * Mouvement calqué sur la référence : une boucle de 6 s pendant laquelle la sculpture fait
+ * un tour complet en basculant légèrement, flotte, et laisse s'échapper quelques grains.
+ * Toutes les oscillations ont pour période LOOP_SECONDS (ou une fraction) : la boucle est sans raccord.
+ */
+const LOOP_SECONDS = 6;
+const LOOP_SPEED = (Math.PI * 2) / LOOP_SECONDS; // rad/s
 const INTRO_DURATION = 3.8; // s, avant que la forme soit entièrement assemblée
 const BASE_POINT_SIZE = 0.029; // diamètre d'une particule, en unités monde, à densité maximale
 const REFERENCE_COUNT = 60000;
-const MOTIF_SCALE = 1.35; // taille de la sculpture à l'écran (1 = cadrage d'origine)
+const MOTIF_SCALE = 1.75; // taille de la sculpture à l'écran (1 = cadrage d'origine)
 
 /**
  * Couleur CSS « #rrggbb » → valeurs sRGB brutes. Les shaders écrivent directement en sRGB :
@@ -188,7 +194,7 @@ export class LichenScene {
       const shadowMaterial = new ShaderMaterial({
         vertexShader: shadowVertex,
         fragmentShader: shadowFragment,
-        uniforms: { uOpacity: { value: 0 }, uColor: { value: srgb('#38412f') } },
+        uniforms: { uOpacity: { value: 0 }, uColor: { value: srgb('#000000') } },
         transparent: true,
         depthWrite: false,
       });
@@ -296,21 +302,22 @@ export class LichenScene {
     const tanHalf = Math.tan((FOV * Math.PI) / 360);
     const ext = this.data.extent;
     const reach = Math.hypot(ext.x, ext.z * 0.6) + 0.12;
-    const widthShare = Math.min(0.95, (aspect < 0.8 ? 0.9 : aspect < 1.2 ? 0.72 : 0.58) * MOTIF_SCALE);
-    const heightShare = Math.min(0.8, (aspect < 0.8 ? 0.38 : 0.5) * MOTIF_SCALE);
+    const widthShare = Math.min(1.2, (aspect < 0.8 ? 0.9 : aspect < 1.2 ? 0.72 : 0.58) * MOTIF_SCALE);
+    const heightShare = Math.min(1.0, (aspect < 0.8 ? 0.38 : 0.5) * MOTIF_SCALE);
     const byWidth = reach / widthShare / (tanHalf * aspect);
     const byHeight = (ext.y + 0.25) / heightShare / tanHalf;
     let distance = Math.max(byWidth, byHeight);
 
     // Le centre visuel est placé un peu au-dessus du milieu de la fenêtre (en coordonnées écran -1…1).
     // Sur un écran bas (téléphone en paysage), la sculpture descend puis recule si besoin
-    // pour ne jamais passer sous la navigation ; l'ombre reste dans l'écran.
+    // pour rester dans l'écran. Sur fond noir l'ombre est invisible : seule la matière compte,
+    // et la sculpture peut glisser derrière le trait de la navigation, comme sur la maquette.
     let halfHeight = distance * tanHalf;
-    let center = aspect < 0.8 ? 0.1 : 0.07;
+    let center = aspect < 0.8 ? 0.1 : 0.0;
     const above = ext.y + 0.1 + ext.z * 0.3; // inclinaisons et flottement compris
-    const below = ext.y + 0.75; // jusqu'au bas de l'ombre
-    const ceiling = 1 - (2 * (this.options.topInset?.() ?? 0)) / h;
-    const floor = -0.97;
+    const below = ext.y + 0.15;
+    const ceiling = 1 - (this.options.topInset?.() ?? 0) / h;
+    const floor = -0.99;
     if (center + above / halfHeight > ceiling) {
       center = Math.max(ceiling - above / halfHeight, floor + below / halfHeight);
       if (center + above / halfHeight > ceiling) {
@@ -405,21 +412,21 @@ export class LichenScene {
     const introEase = Math.min(1, this.intro / INTRO_DURATION);
     p.hover = damp(p.hover, p.active && this.tier.hover ? introEase : 0, 3, dt);
 
-    // Rotation continue sur l'axe vertical, oscillations lentes sur les deux autres.
-    // La vitesse ralentit quand la grande face est vers l'observateur et accélère de profil :
-    // la sculpture s'attarde sur ses vues les plus riches, sans jamais s'arrêter.
-    const spin = t * SPIN_SPEED;
-    const yaw = -0.32 + spin - 0.28 * Math.sin(2 * spin);
+    // Un tour complet par boucle autour d'un axe un peu incliné : la sculpture culbute doucement,
+    // montrant tour à tour son dessus et ses flancs, comme l'objet de la référence.
+    const spin = t * LOOP_SPEED;
+    const yaw = -0.32 + spin;
+    this.points.rotation.order = 'ZXY';
     this.points.rotation.y = yaw;
-    this.points.rotation.x = 0.08 + Math.sin(t * 0.13) * 0.12;
-    this.points.rotation.z = 0.04 + Math.sin(t * 0.09 + 1.1) * 0.07;
+    this.points.rotation.x = 0.1 + Math.sin(spin + 0.6) * 0.32;
+    this.points.rotation.z = 0.05 + Math.sin(spin * 2 + 1.1) * 0.09;
 
     this.root.rotation.order = 'YXZ';
     this.root.rotation.y = p.x * 0.34;
     this.root.rotation.x = -p.y * 0.2;
 
-    // Flottement : somme de sinusoïdes incommensurables, jamais mécanique.
-    const float = Math.sin(t * 0.55) * 0.055 + Math.sin(t * 0.31 + 1.3) * 0.03 + Math.sin(t * 0.83 + 2.1) * 0.012;
+    // Flottement sur la même boucle : une montée-descente par tour, plus une petite respiration.
+    const float = Math.sin(spin) * 0.05 + Math.sin(spin * 2 + 1.3) * 0.015;
     this.root.position.set(p.x * 0.06, float, 0);
 
     if (this.shadow) {
@@ -458,6 +465,7 @@ export class LichenScene {
     u.uIntro.value = 100;
     u.uMotion.value = 0;
     u.uHover.value = 0;
+    this.points.rotation.order = 'XYZ';
     this.points.rotation.set(0.12, -0.18, 0.05);
     this.root.rotation.set(0, 0, 0);
     this.root.position.set(0, 0, 0);

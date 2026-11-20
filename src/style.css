@@ -1,25 +1,33 @@
 /*
-  Mise en page : une seule scène plein écran. La sculpture flotte au centre,
-  légèrement au-dessus du milieu ; seule la navigation, en haut à droite, l'accompagne.
-  Palette tirée du lichen lui-même : papier vert-de-gris très pâle, encre gris-vert, accent olive.
+  Mise en page inspirée d'un one-pager d'agence : fond noir intense, logo à gauche,
+  navigation en ligne à droite soulignée d'un trait blanc, grand titre en capitales,
+  texte d'intention en bas à droite et flèche de défilement en bas à gauche.
+  La sculpture de lichen flotte au centre, derrière le titre.
 */
 :root {
-  --paper-hi: #f8faf6;
-  --paper: #f1f4ef;
-  --paper-deep: #e2e7df;
-  --ink: #3a403b;
-  --ink-strong: #1f2520;
-  --ink-muted: #858d86;
-  --rule: #bfc6be;
-  --lichen: #66743f;
+  /* Fond : lu aussi par le canvas (src/main.ts), qui le recalcule à l'identique. */
+  --paper-hi: #070707;
+  --paper: #020202;
+  --paper-deep: #000000;
 
-  --font-ui: 'Jost', 'Futura', 'Avenir Next', 'Century Gothic', 'Helvetica Neue', Arial, sans-serif;
+  --ink: #ffffff;
+  --ink-soft: #d9d9d9;
+  --ink-muted: #8c8c8c;
+  --rule: rgb(255 255 255 / 0.2);
+  --line: #ffffff;
+
+  --font-display: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Space Grotesk', 'Poppins', 'Helvetica Neue', Arial, sans-serif;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.7, 0, 0.2, 1);
 
-  --gutter-x: clamp(20px, 3.4vw, 52px);
-  --gutter-y: clamp(18px, 3vw, 40px);
+  /* Marges relevées sur la maquette (en proportion de la fenêtre) :
+     logo et titre à 2,4 % du bord gauche, navigation et texte à 3,7 % du bord droit. */
+  --gutter-x: clamp(16px, 2.4vw, 64px);
+  --gutter-right: clamp(16px, 3.7vw, 96px);
+  --gutter-y: clamp(14px, 1.6vw, 30px);
 
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 *,
@@ -30,38 +38,205 @@
 
 html {
   height: 100%;
-}
-
-body {
-  min-height: 100%;
-}
-
-html {
   overflow-x: clip;
+  background: var(--paper-deep);
   -webkit-text-size-adjust: 100%;
 }
 
-/* Hauteur pleine fenêtre par la chaîne html → body → .hero (100 %), ce qui reste juste
-   même quand la page hôte ajoute des marges de sécurité (encoche, barres système). */
+/* Hauteur pleine fenêtre par la chaîne html → body → .hero (100 %). */
 body {
+  min-height: 100%;
   margin: 0;
   overflow-x: clip;
-  font-family: var(--font-ui);
+  font-family: var(--font-display);
   color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(120% 85% at 50% 40%, var(--paper-hi) 0%, var(--paper) 46%, var(--paper-deep) 100%);
-  background-attachment: fixed;
+  background: var(--paper-deep);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ---------- Scène ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
-/* Premier écran : exactement la zone visible (barres du navigateur mobile comprises). */
+/* Menu ouvert sur petit écran : la page ne défile plus derrière. */
+html[data-menu-open] {
+  overflow: hidden;
+}
+
+/* ---------- En-tête ---------- */
+
+.site-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 3;
+  padding-top: calc(var(--gutter-y) + env(safe-area-inset-top, 0px));
+  padding-left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter-right), env(safe-area-inset-right, 0px));
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 44px;
+  padding-bottom: 10px;
+}
+
+/* Trait blanc pleine largeur sous la navigation ; il se trace au chargement. */
+.site-header__rule {
+  display: block;
+  height: 1px;
+  background: var(--line);
+  transform-origin: 0 50%;
+  animation: rule-in 1.4s var(--ease-reveal) 0.9s both;
+}
+
+.brand {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  font-size: clamp(17px, 1.5vw, 30px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+  animation: nav-in 1.3s var(--ease-out) 1.05s both;
+}
+
+.brand__last {
+  font-weight: 400;
+  color: var(--ink-muted);
+  transition: color 0.45s var(--ease-out);
+}
+
+.brand:hover .brand__last {
+  color: var(--ink);
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.7vw, 34px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__list li {
+  animation: nav-in 1.3s var(--ease-out) both;
+  animation-delay: calc(1.15s + var(--i, 0) * 60ms);
+}
+
+/* Contact détaché du reste, comme un appel à l'action. */
+.nav__contact {
+  margin-left: clamp(10px, 2.6vw, 56px);
+}
+
+.nav a {
+  position: relative;
+  display: block;
+  padding: 8px 0;
+  font-size: clamp(13px, 0.98vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 2px;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.nav a:hover::after,
+.nav a:focus-visible::after,
+.nav a[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
+}
+
+.brand:focus-visible,
+.nav a:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* Bouton du menu : visible seulement quand la navigation ne tient plus sur une ligne. */
+.menu-toggle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-right: -6px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 var(--font-display);
+  cursor: pointer;
+  animation: nav-in 1.3s var(--ease-out) 1.15s both;
+}
+
+.menu-toggle__icon {
+  display: grid;
+  gap: 6px;
+  width: 26px;
+}
+
+.menu-toggle__icon span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded='true'] .menu-toggle__icon span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Pendant le chargement, l'en-tête attend : il apparaît avec la sculpture. */
+[data-loading] .site-header__rule,
+[data-loading] .brand,
+[data-loading] .menu-toggle,
+[data-loading] .nav__list li {
+  animation-play-state: paused;
+}
+
+/* ---------- Premier écran ---------- */
+
 .hero {
   position: relative;
   height: 100vh;
   height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
 }
 
 .stage {
@@ -71,41 +246,108 @@ body {
   pointer-events: none;
 }
 
-/* Fondu vers la section suivante : pas de couture entre le canvas et la page. */
-.hero::after {
-  content: '';
+.stage__canvas {
   position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  height: 16vh;
-  background: linear-gradient(to bottom, rgb(241 244 239 / 0), var(--paper));
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stage__canvas--fallback {
+  animation: fade-in 1.2s var(--ease-out) both;
+}
+
+/* Grand titre en capitales, devant la sculpture ; il monte depuis un masque. */
+.hero__title {
+  position: absolute;
+  /* Haut des capitales à 15,5 % de la hauteur, comme sur la maquette (la boîte commence ~0,1 em plus haut). */
+  top: max(104px, calc(15.5vh - 0.94vw));
+  left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
+  z-index: 2;
+  margin: 0;
+  overflow: hidden;
+  /* Un peu d'air sous la ligne de base : le masque ne coupe pas les lettres. */
+  padding-bottom: 0.04em;
+  font-size: clamp(56px, 9.4vw, 260px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink);
   pointer-events: none;
 }
 
-/* Invitation à faire défiler : un trait fin parcouru par un segment olive, comme le chargement. */
+.hero__title-inner {
+  display: block;
+  animation: title-in 1.5s var(--ease-reveal) 1.2s both;
+}
+
+.hero__intro {
+  position: absolute;
+  /* Bloc en bas à droite : départ à 52,6 % de la largeur, bas à ~3,5 % de la hauteur. */
+  left: 52.6vw;
+  right: max(var(--gutter-right), env(safe-area-inset-right, 0px));
+  bottom: max(24px, 3.5vh);
+  z-index: 2;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(16px, 1.7vw, 44px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.65);
+  animation: rise-in 1.3s var(--ease-out) 1.7s both;
+}
+
+/* Flèche fine en bas à gauche. */
 .scroll-cue {
   position: absolute;
-  left: 50%;
-  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  left: max(3vw, env(safe-area-inset-left, 0px));
+  bottom: max(20px, 2.5vh);
   z-index: 2;
-  width: 1px;
-  height: 44px;
-  overflow: hidden;
-  background: var(--rule);
-  animation: nav-in 1.3s var(--ease-out) 2.4s both;
+  display: block;
+  width: clamp(30px, 2.4vw, 64px);
+  aspect-ratio: 44 / 80;
+  color: var(--ink);
+  border-radius: 2px;
+  animation: rise-in 1.3s var(--ease-out) 2s both;
 }
 
-.scroll-cue::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 40%;
-  background: var(--lichen);
-  animation: cue-drop 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.scroll-cue svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: cue-bob 2.4s ease-in-out 3.3s infinite;
 }
 
-[data-loading] .scroll-cue {
+.scroll-cue:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+}
+
+[data-loading] .hero__title-inner,
+[data-loading] .hero__intro,
+[data-loading] .scroll-cue,
+[data-loading] .scroll-cue svg {
   animation-play-state: paused;
+}
+
+.noscript {
+  position: absolute;
+  inset: auto 0 40vh;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
 }
 
 /* ---------- Portrait vidéo ---------- */
@@ -117,7 +359,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   padding: 12vh var(--gutter-x);
-  background: var(--paper);
+  background: var(--paper-deep);
 }
 
 .portrait {
@@ -127,7 +369,7 @@ body {
   margin: 0;
 }
 
-/* La ligne olive se trace d'abord, puis le portrait s'ouvre depuis elle. */
+/* Le trait blanc se trace d'abord, puis le portrait s'ouvre depuis lui. */
 .portrait__line {
   position: absolute;
   left: 0;
@@ -135,7 +377,7 @@ body {
   top: 50%;
   z-index: 1;
   height: 1px;
-  background: var(--lichen);
+  background: var(--line);
   transform: scaleX(0);
   transition:
     transform 0.9s var(--ease-out),
@@ -146,13 +388,9 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  /* Le blanc de la vidéo prend la teinte de la page : le portrait paraît détouré. */
-  mix-blend-mode: multiply;
-  /* Le buste s'efface vers le bas, comme l'ombre sous la sculpture. */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+  cursor: pointer;
   clip-path: inset(50% 0 50% 0);
-  transition: clip-path 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0.55s;
+  transition: clip-path 1.5s var(--ease-reveal) 0.55s;
 }
 
 .portrait__video {
@@ -163,10 +401,6 @@ body {
   transform: scale(1.14);
   transform-origin: 50% 40%;
   transition: transform 2.4s var(--ease-out) 0.55s;
-}
-
-.portrait__frame {
-  cursor: pointer;
 }
 
 /* Bouton du son : discret, dans le style de la navigation ; il apparaît une fois le portrait ouvert. */
@@ -181,9 +415,9 @@ body {
   padding: 0 18px 0 14px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  background: rgb(248 250 246 / 0.7);
-  color: var(--ink);
-  font: 500 10.5px/1 var(--font-ui);
+  background: rgb(0 0 0 / 0.6);
+  color: var(--ink-soft);
+  font: 500 10.5px/1 var(--font-display);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -198,12 +432,12 @@ body {
 }
 
 .portrait__sound:hover {
-  border-color: var(--lichen);
-  color: var(--ink-strong);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .portrait__sound:focus-visible {
-  outline: 1px solid var(--lichen);
+  outline: 1px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -240,184 +474,15 @@ body {
   transform: none;
 }
 
-/* Lumière diffuse venant du haut à gauche, comme celle qui modèle la sculpture. */
-.stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(38% 34% at 40% 36%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%),
-    radial-gradient(60% 40% at 58% 72%, rgb(214 222 208 / 0.35), rgb(214 222 208 / 0) 70%);
-}
-
-.stage__canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.stage__canvas--fallback {
-  animation: fade-in 1.2s var(--ease-out) both;
-}
-
-.noscript {
-  position: absolute;
-  inset: auto 0 18vh;
-  margin: 0;
-  text-align: center;
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
-}
-
-/* ---------- Navigation ---------- */
-
-.site-header {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  justify-content: flex-end;
-  padding-block: calc(var(--gutter-y) + env(safe-area-inset-top, 0px)) 0;
-  padding-left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--gutter-x), env(safe-area-inset-right, 0px));
-  pointer-events: none;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 3vw, 44px);
-  pointer-events: auto;
-}
-
-.nav ul {
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav li {
-  animation: nav-in 1.3s var(--ease-out) both;
-  animation-delay: calc(1.1s + var(--i, 0) * 70ms);
-}
-
-/* Pendant le chargement, la navigation attend : elle apparaît avec la sculpture. */
-[data-loading] .nav li {
-  animation-play-state: paused;
-}
-
-.nav a {
-  color: var(--ink);
-  text-decoration: none;
-  border-radius: 2px;
-  transition: color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
-}
-
-.nav a:focus-visible {
-  outline: 1px solid var(--lichen);
-  outline-offset: 3px;
-}
-
-.social {
-  gap: 4px;
-}
-
-.social a {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  color: var(--ink-muted);
-}
-
-.social svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.social a:hover {
-  color: var(--ink-strong);
-  transform: translateY(-1px);
-}
-
-.sections li + li {
-  position: relative;
-}
-
-/* Séparation verticale fine entre les rubriques. */
-.sections li + li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 1px;
-  height: 12px;
-  background: var(--rule);
-  transform: translateY(-50%);
-}
-
-.sections a {
-  position: relative;
-  display: block;
-  padding: 10px clamp(14px, 1.6vw, 22px);
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  /* Compense l'espacement du dernier caractère pour un centrage optique. */
-  text-indent: 0.24em;
-}
-
-.sections li:last-child a {
-  padding-right: 0;
-}
-
-.sections a::after {
-  content: '';
-  position: absolute;
-  left: clamp(14px, 1.6vw, 22px);
-  right: clamp(14px, 1.6vw, 22px);
-  bottom: 2px;
-  height: 1px;
-  background: var(--lichen);
-  transform: scaleX(0);
-  transform-origin: 50% 50%;
-  transition: transform 0.55s var(--ease-out);
-}
-
-.sections li:last-child a::after {
-  right: 0;
-}
-
-.sections a:hover,
-.sections a:focus-visible {
-  color: var(--ink-strong);
-}
-
-.sections a:hover::after,
-.sections a:focus-visible::after {
-  transform: scaleX(1);
-}
-
 /* ---------- Pied de page ---------- */
 
 .site-footer {
   position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
   padding: 44px var(--gutter-x) calc(36px + env(safe-area-inset-bottom, 0px));
-  background: var(--paper);
+  background: var(--paper-deep);
   text-align: center;
 }
 
@@ -433,6 +498,44 @@ body {
   transform: translateX(-50%);
 }
 
+.social {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--ink-muted);
+  border-radius: 2px;
+  transition: color 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.social svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social a:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.social a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .site-footer p {
   margin: 0;
   font-size: 11px;
@@ -441,104 +544,161 @@ body {
   color: var(--ink-muted);
 }
 
-.site-footer a {
+.site-footer p a {
   position: relative;
-  color: var(--ink);
+  color: var(--ink-soft);
   font-weight: 500;
   text-decoration: none;
   border-radius: 2px;
   transition: color 0.45s var(--ease-out);
 }
 
-.site-footer a::after {
+.site-footer p a::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
   bottom: -2px;
   height: 1px;
-  background: var(--lichen);
+  background: currentColor;
   transform: scaleX(0.35);
   transform-origin: 0 50%;
   transition: transform 0.55s var(--ease-out);
 }
 
-.site-footer a:hover,
-.site-footer a:focus-visible {
-  color: var(--ink-strong);
+.site-footer p a:hover,
+.site-footer p a:focus-visible {
+  color: var(--ink);
 }
 
-.site-footer a:hover::after,
-.site-footer a:focus-visible::after {
+.site-footer p a:hover::after,
+.site-footer p a:focus-visible::after {
   transform: scaleX(1);
 }
 
-.site-footer a:focus-visible {
-  outline: 1px solid var(--lichen);
+.site-footer p a:focus-visible {
+  outline: 1px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* ---------- Navigation repliée (la ligne de huit rubriques ne tient plus) ---------- */
+
+@media (max-width: 1279px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* Le menu couvre l'écran ; le logo et le bouton restent au-dessus. */
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: calc(110px + env(safe-area-inset-top, 0px)) max(var(--gutter-x), env(safe-area-inset-right, 0px))
+      calc(40px + env(safe-area-inset-bottom, 0px)) max(var(--gutter-x), env(safe-area-inset-left, 0px));
+    overflow-y: auto;
+    background: var(--paper-deep);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s var(--ease-out),
+      visibility 0s linear 0.5s;
+  }
+
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s var(--ease-out);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .nav__list li {
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+    animation: none;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--ease-out),
+      transform 0.6s var(--ease-out);
+  }
+
+  .nav.is-open .nav__list li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(0.08s + var(--i, 0) * 45ms);
+  }
+
+  .nav__contact {
+    margin-left: 0;
+  }
+
+  .nav a {
+    padding: clamp(10px, 1.6vh, 16px) 0;
+    font-size: clamp(22px, 4.2vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: normal;
+  }
+
+  .nav a::after {
+    bottom: clamp(8px, 1.3vh, 13px);
+    height: 2px;
+  }
+
+  /* Dans le panneau, la rubrique courante se lit par la couleur : un soulignement doublerait les filets. */
+  .nav a[aria-current='page']:not(:hover):not(:focus-visible)::after {
+    transform: scaleX(0);
+  }
+
+  .nav__list a:not([aria-current='page']) {
+    color: var(--ink-soft);
+  }
+
+  .nav__list a:hover,
+  .nav__list a:focus-visible {
+    color: var(--ink);
+  }
 }
 
 /* ---------- Petits écrans ---------- */
 
 @media (max-width: 720px) {
-  .nav {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
+  .site-header__rule {
+    height: 1px;
   }
 
-  .social {
-    margin-right: -8px;
+  .site-header__bar {
+    min-height: 40px;
+    padding-bottom: 8px;
   }
 
-  .sections a {
-    font-size: 10.5px;
-    letter-spacing: 0.2em;
-    text-indent: 0.2em;
-    padding-inline: 12px;
+  /* Le mot tient toujours sur une ligne, d'un bord à l'autre. */
+  .hero__title {
+    top: clamp(96px, 15vh, 130px);
+    font-size: calc((100vw - 2 * var(--gutter-x)) * 0.172);
   }
 
-  .sections a::after {
-    left: 12px;
-    right: 12px;
-  }
-}
-
-/* Écrans tactiles : cibles d'au moins 40 px, sans changer l'aspect. */
-@media (pointer: coarse) {
-  .social {
-    gap: 0;
+  .hero__intro {
+    left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    font-size: 16px;
+    line-height: 1.45;
   }
 
-  .social a {
-    width: 40px;
-    height: 40px;
-  }
-
-  .sections a {
-    padding-block: 14px;
-  }
-
-  .sections a::after {
-    bottom: 6px;
-  }
-}
-
-@media (pointer: coarse) and (max-width: 720px) {
-  .nav {
-    gap: 0;
-  }
-
-  .social {
-    margin-right: -11px;
-  }
-}
-
-@media (max-width: 360px) {
-  .sections a {
-    letter-spacing: 0.14em;
-    text-indent: 0.14em;
-    padding-inline: 9px;
+  .scroll-cue {
+    left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
+    bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+    width: 30px;
   }
 }
 
@@ -567,27 +727,60 @@ body {
   }
 }
 
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes title-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
   }
 }
 
-@keyframes cue-drop {
-  from {
-    transform: translateY(-100%);
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: none;
   }
-  to {
-    transform: translateY(250%);
+  50% {
+    transform: translateY(8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav li,
-  .stage__canvas--fallback,
+  .site-header__rule,
+  .brand,
+  .menu-toggle,
+  .nav__list li,
+  .hero__title-inner,
+  .hero__intro,
   .scroll-cue,
-  .scroll-cue::after {
+  .scroll-cue svg,
+  .stage__canvas--fallback {
     animation: none;
+  }
+
+  .nav,
+  .nav__list li,
+  .nav a::after,
+  .menu-toggle__icon span {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
   }
 
   /* Portrait affiché d'emblée, sans ouverture ni recadrage. */
@@ -600,10 +793,5 @@ body {
     clip-path: none;
     transform: none;
     transition: none;
-  }
-
-  .nav a,
-  .sections a::after {
-    transition-duration: 0.01ms;
   }
 }

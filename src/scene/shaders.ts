@@ -9,7 +9,7 @@
 
 
 /**
- * Fond de page recalculé sur le GPU, à l'identique du CSS (body + .stage::before).
+ * Fond de page recalculé sur le GPU (noir presque uni, variables --paper-* du CSS).
  * Le canvas devient opaque : bords des sphères antialiasés sans halo, et brume
  * de profondeur qui se fond exactement dans le fond réellement visible derrière.
  */
@@ -26,12 +26,6 @@ vec3 pageBackground(vec2 frag) {
   vec3 col = t < 0.46
     ? mix(uBgHi, uBgPaper, t / 0.46)
     : mix(uBgPaper, uBgDeep, clamp((t - 0.46) / 0.54, 0.0, 1.0));
-  // Lumière diffuse : radial-gradient(38% 34% at 40% 36%, blanc 75 % → 0 à 70 %)
-  float g1 = length((uv - vec2(0.40, 0.36)) / vec2(0.38, 0.34));
-  col = mix(col, vec3(1.0), 0.75 * (1.0 - clamp(g1 / 0.7, 0.0, 1.0)));
-  // Reflet bas : radial-gradient(60% 40% at 58% 72%, rgb(214 222 208) 35 % → 0 à 70 %)
-  float g2 = length((uv - vec2(0.58, 0.72)) / vec2(0.60, 0.40));
-  col = mix(col, vec3(214.0, 222.0, 208.0) / 255.0, 0.35 * (1.0 - clamp(g2 / 0.7, 0.0, 1.0)));
   return col;
 }
 `;
@@ -84,6 +78,16 @@ void main() {
   target += vec3(w2, sin(uTime * 0.61 + phase * 2.3), cos(uTime * 0.47 + phase * 1.3)) * flutter * 0.35;
   target *= 1.0 + 0.007 * sin(uTime * 0.42) * uMotion;
 
+  // Grains qui s'échappent : environ 1 particule sur 70 se détache de la surface, dérive vers
+  // l'extérieur en rapetissant, puis reprend sa place quand elle est devenue invisible.
+  // Un cycle par boucle de 6 s (décalé pour chaque grain) : le mouvement reste sans raccord.
+  float shedPick = step(0.986, fract(aParams.x * 97.13));
+  float shedCycle = fract(uTime / 6.0 + aParams.x * 13.7);
+  float shedOut = shedPick * uMotion * e * smoothstep(0.05, 1.0, shedCycle);
+  vec3 shedDir = normalize(aNormal + vec3(0.35, 0.15, 0.0));
+  target += shedDir * shedOut * (0.35 + aParams.w * 6.0) * 0.8;
+  float shedFade = 1.0 - shedPick * uMotion * smoothstep(0.55, 0.98, shedCycle);
+
   // Présence du curseur : la matière se soulève doucement vers l'observateur
   // et s'entrouvre à peine autour du rayon, comme un thalle effleuré.
   vec3 toP = target - uRayOrigin;
@@ -111,10 +115,12 @@ void main() {
   float blur = clamp(abs(depth - uFocus) * 0.25 - 0.12, 0.0, 1.0) * uDof;
   vSoft = blur;
   float appear = smoothstep(0.0, 0.5, t);
-  vAlpha = appear;
+  // Les grains détachés ne partent qu'une fois la forme assemblée.
+  shedFade = mix(1.0, shedFade, e);
+  vAlpha = appear * step(0.02, shedFade);
   vHaze = clamp((depth - uFocus) * uHazeAmount + 0.03, 0.0, 0.35);
 
-  float size = uSize * aParams.z * (1.0 + blur * 0.6) * mix(0.3, 1.0, appear);
+  float size = uSize * aParams.z * (1.0 + blur * 0.6) * mix(0.3, 1.0, appear) * mix(0.35, 1.0, shedFade);
   gl_PointSize = max(size * uPointScale / depth, 1.0);
   gl_Position = projectionMatrix * mv;
 }
