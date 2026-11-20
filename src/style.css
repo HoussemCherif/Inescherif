@@ -810,6 +810,34 @@ html:not([data-render]) .overview__rule {
   font-size: clamp(15px, 1.1vw, 22px);
 }
 
+/* Lien LinkedIn : icône + nom ; le soulignement au survol ne porte que sur le nom. */
+.footer__details .footer__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer__details .footer__social::after {
+  left: calc(1.25em + 10px);
+}
+
+.footer__social svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.footer__social:hover svg,
+.footer__social:focus-visible svg {
+  transform: translateY(-1px);
+}
+
 .footer__nav ul {
   display: grid;
   gap: 10px;
