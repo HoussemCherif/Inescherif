@@ -66,12 +66,22 @@
           <ul class="nav__list">
             <li style="--i: 0"><a href="#accueil" aria-current="page">Accueil</a></li>
             <li style="--i: 1"><a href="#presentation">Présentation</a></li>
-            <li style="--i: 2"><a href="#photographies">Photographies macroscopiques</a></li>
-            <li style="--i: 3"><a href="#carnet" data-placeholder="carnet">Carnet de croquis</a></li>
-            <li style="--i: 4"><a href="#maquettes">Maquettes</a></li>
-            <li style="--i: 5"><a href="#materiaux">Matériaux vivants</a></li>
-            <li style="--i: 6"><a href="#a-propos">À propos</a></li>
-            <li style="--i: 7" class="nav__contact"><a href="#contact">Contact</a></li>
+            <!-- Recherches : menu déroulant sur grand écran, groupe toujours ouvert dans le menu plein écran. -->
+            <li style="--i: 2" class="nav__group" data-nav-group>
+              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
+                Recherches
+                <!-- Icône : Tabler Icons (MIT), chevron-down -->
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
+              </button>
+              <ul class="nav__sub" id="nav-recherches">
+                <li><a href="#photographies">Photographies macroscopiques</a></li>
+                <li><a href="#carnet">Carnet d’observation</a></li>
+                <li><a href="#maquettes">Maquettes</a></li>
+                <li><a href="#materiaux">Matériaux vivants</a></li>
+              </ul>
+            </li>
+            <li style="--i: 3"><a href="#a-propos">À propos</a></li>
+            <li style="--i: 4" class="nav__contact"><a href="#contact">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -142,7 +152,7 @@
           </p>
         </header>
 
-        <ul class="shots" role="list">
+        <ul class="shots" role="list" data-gallery>
             <li class="shot shot--wide" data-reveal>
               <button class="shot__button" type="button" data-shot data-full="/images/macro/cladonia-ochrochlora.jpg" data-title="Cladonia ochrochlora" aria-label="Agrandir : Cladonia ochrochlora">
                 <img class="shot__img" src="/images/macro/cladonia-ochrochlora-m.jpg" srcset="/images/macro/cladonia-ochrochlora-m.jpg 900w, /images/macro/cladonia-ochrochlora.jpg 2000w" sizes="(max-width: 1024px) 100vw, 66vw" alt="Cladonia ochrochlora : lichen vert vif aux structures en coupe" loading="lazy" decoding="async" />
@@ -209,16 +219,244 @@
                 <span class="shot__caption"><span class="shot__index">11</span> Lichen vert foliacé</span>
               </button>
             </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/punctelia-bolliana.jpg" data-title="Punctelia bolliana" aria-label="Agrandir : Punctelia bolliana">
+                <img class="shot__img" src="/images/macro/punctelia-bolliana-m.jpg" srcset="/images/macro/punctelia-bolliana-m.jpg 900w, /images/macro/punctelia-bolliana.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Punctelia bolliana : lobes foliacés gris aux bords relevés, en gros plan" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">12</span> Punctelia bolliana</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris-vert.jpg" data-title="Lichen foliacé gris-vert" aria-label="Agrandir : Lichen foliacé gris-vert">
+                <img class="shot__img" src="/images/macro/foliace-gris-vert-m.jpg" srcset="/images/macro/foliace-gris-vert-m.jpg 900w, /images/macro/foliace-gris-vert.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé gris-vert aux apothécies brunes, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">13</span> Lichen foliacé gris-vert</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/bords-jaunes.jpg" data-title="Lichen à bords jaunes" aria-label="Agrandir : Lichen à bords jaunes">
+                <img class="shot__img" src="/images/macro/bords-jaunes-m.jpg" srcset="/images/macro/bords-jaunes-m.jpg 900w, /images/macro/bords-jaunes.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé vert pâle aux bords jaunes, sur écorce" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">14</span> Lichen à bords jaunes</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/fragment-ecorce.jpg" data-title="Lichen sur fragment d'écorce" aria-label="Agrandir : Lichen sur fragment d'écorce">
+                <img class="shot__img" src="/images/macro/fragment-ecorce-m.jpg" srcset="/images/macro/fragment-ecorce-m.jpg 900w, /images/macro/fragment-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert-gris couvrant un fragment d'écorce, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">15</span> Lichen sur fragment d'écorce</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/ecorce-pale.jpg" data-title="Lichens sur écorce pâle" aria-label="Agrandir : Lichens sur écorce pâle">
+                <img class="shot__img" src="/images/macro/ecorce-pale-m.jpg" srcset="/images/macro/ecorce-pale-m.jpg 900w, /images/macro/ecorce-pale.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichens gris-vert sur une écorce pâle ponctuée de noir" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">16</span> Lichens sur écorce pâle</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris-bleu.jpg" data-title="Lichen foliacé gris-bleu" aria-label="Agrandir : Lichen foliacé gris-bleu">
+                <img class="shot__img" src="/images/macro/foliace-gris-bleu-m.jpg" srcset="/images/macro/foliace-gris-bleu-m.jpg 900w, /images/macro/foliace-gris-bleu.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé gris-bleu aux lobes enroulés, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">17</span> Lichen foliacé gris-bleu</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-poudreux.jpg" data-title="Lichen jaune poudreux" aria-label="Agrandir : Lichen jaune poudreux">
+                <img class="shot__img" src="/images/macro/jaune-poudreux-m.jpg" srcset="/images/macro/jaune-poudreux-m.jpg 900w, /images/macro/jaune-poudreux.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen jaune poudreux étalé sur une écorce brune" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">18</span> Lichen jaune poudreux</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-pale-ecorce.jpg" data-title="Lichen vert pâle sur écorce" aria-label="Agrandir : Lichen vert pâle sur écorce">
+                <img class="shot__img" src="/images/macro/vert-pale-ecorce-m.jpg" srcset="/images/macro/vert-pale-ecorce-m.jpg 900w, /images/macro/vert-pale-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert pâle couvrant une écorce sombre" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">19</span> Lichen vert pâle sur écorce</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-brun-vert.jpg" data-title="Lichen foliacé brun-vert" aria-label="Agrandir : Lichen foliacé brun-vert">
+                <img class="shot__img" src="/images/macro/foliace-brun-vert-m.jpg" srcset="/images/macro/foliace-brun-vert-m.jpg 900w, /images/macro/foliace-brun-vert.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé brun-vert sur écorce, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">20</span> Lichen foliacé brun-vert</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/orange-ecorce.jpg" data-title="Lichen orangé sur écorce" aria-label="Agrandir : Lichen orangé sur écorce">
+                <img class="shot__img" src="/images/macro/orange-ecorce-m.jpg" srcset="/images/macro/orange-ecorce-m.jpg 900w, /images/macro/orange-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Écorce brune portant des lichens orangés et gris, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">21</span> Lichen orangé sur écorce</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-eau.jpg" data-title="Lichen vert d'eau" aria-label="Agrandir : Lichen vert d'eau">
+                <img class="shot__img" src="/images/macro/vert-eau-m.jpg" srcset="/images/macro/vert-eau-m.jpg 900w, /images/macro/vert-eau.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert d'eau en gros plan" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">22</span> Lichen vert d'eau</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/specimen-isole.jpg" data-title="Spécimen isolé" aria-label="Agrandir : Spécimen isolé">
+                <img class="shot__img" src="/images/macro/specimen-isole-m.jpg" srcset="/images/macro/specimen-isole-m.jpg 900w, /images/macro/specimen-isole.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Petit lichen foliacé gris-vert isolé sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption"><span class="shot__index">23</span> Spécimen isolé</span>
+              </button>
+            </li>
+        </ul>
+      </section>
+
+      <!-- Carnet d'observation : texte, puis photos du carnet et planches dessinées (proportions d'origine, agrandissement au clic). -->
+      <section class="section" id="carnet" aria-labelledby="carnet-titre">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">03</p>
+          <h2 class="section-head__title" id="carnet-titre">Carnet d’observation</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+          <p class="section-head__intro">
+            Avoir tenu un carnet d’exploration m’a permis d’observer les lichens plus attentivement, de relever leurs
+            variations de couleurs, leurs textures et leurs formes. À travers le dessin au crayon, ces observations
+            deviennent une source d’inspiration pour imaginer et transformer le réel.
+          </p>
+        </header>
+
+        <ul class="plates" role="list" data-gallery>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/en-cours-01.jpg" data-title="Le carnet en cours · 01" aria-label="Agrandir : le carnet en cours, photo 1">
+              <img src="/images/carnet/en-cours-01-m.jpg" alt="Main dessinant un lichen au crayon dans le carnet (photo 1)" width="450" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Le carnet en cours · 01</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/en-cours-02.jpg" data-title="Le carnet en cours · 02" aria-label="Agrandir : le carnet en cours, photo 2">
+              <img src="/images/carnet/en-cours-02-m.jpg" alt="Main dessinant un lichen au crayon dans le carnet (photo 2)" width="450" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Le carnet en cours · 02</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/en-cours-03.jpg" data-title="Le carnet en cours · 03" aria-label="Agrandir : le carnet en cours, photo 3">
+              <img src="/images/carnet/en-cours-03-m.jpg" alt="Main dessinant un lichen au crayon dans le carnet (photo 3)" width="450" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Le carnet en cours · 03</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-01.jpg" data-title="Planche 01" aria-label="Agrandir : Planche 01">
+              <img src="/images/carnet/planche-01-m.jpg" alt="Dessin au crayon brun d'un lichen foliacé aux lobes ondulés" width="541" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 01</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-02.jpg" data-title="Planche 02" aria-label="Agrandir : Planche 02">
+              <img src="/images/carnet/planche-02-m.jpg" alt="Dessin au crayon brun d'un lichen foliacé aux lobes granuleux" width="691" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 02</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-03.jpg" data-title="Planche 03" aria-label="Agrandir : Planche 03">
+              <img src="/images/carnet/planche-03-m.jpg" alt="Dessin au crayon d'un lichen foliacé dense et très texturé" width="690" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 03</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-04.jpg" data-title="Planche 04" aria-label="Agrandir : Planche 04">
+              <img src="/images/carnet/planche-04-m.jpg" alt="Dessin léger au crayon d'un lichen ramifié" width="648" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 04</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-05.jpg" data-title="Planche 05" aria-label="Agrandir : Planche 05">
+              <img src="/images/carnet/planche-05-m.jpg" alt="Dessin au crayon noir d'un lichen aux ramifications rayonnantes" width="532" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 05</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-06.jpg" data-title="Planche 06" aria-label="Agrandir : Planche 06">
+              <img src="/images/carnet/planche-06-m.jpg" alt="Dessin au crayon de lichens en forme de coupes" width="541" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 06</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-07.jpg" data-title="Planche 07 · C. coniocraea" aria-label="Agrandir : Planche 07 · C. coniocraea">
+              <img src="/images/carnet/planche-07-m.jpg" alt="Dessin sur papier brun de Cladonia coniocraea" width="402" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 07 · C. coniocraea</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-08.jpg" data-title="Planche 08" aria-label="Agrandir : Planche 08">
+              <img src="/images/carnet/planche-08-m.jpg" alt="Dessin d'un lichen foliacé clair sur papier ocre" width="800" height="742" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 08</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-09.jpg" data-title="Planche 09" aria-label="Agrandir : Planche 09">
+              <img src="/images/carnet/planche-09-m.jpg" alt="Dessin d'un lichen aux apothécies sur papier ocre sombre" width="800" height="686" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 09</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-10.jpg" data-title="Planche 10 · Coupe microscopique" aria-label="Agrandir : Planche 10 · Coupe microscopique">
+              <img src="/images/carnet/planche-10-m.jpg" alt="Coupe microscopique d'un lichen dessinée au crayon, avec les couches annotées" width="691" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 10 · Coupe microscopique</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-11.jpg" data-title="Planche 11" aria-label="Agrandir : Planche 11">
+              <img src="/images/carnet/planche-11-m.jpg" alt="Page de carnet annotée : croquis de lichens et notes manuscrites" width="569" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 11</p>
+          </li>
+          <li class="plate" data-reveal>
+            <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-12.jpg" data-title="Planche 12" aria-label="Agrandir : Planche 12">
+              <img src="/images/carnet/planche-12-m.jpg" alt="Dessins au crayon de lichens ramifiés, en gris et en ocre" width="547" height="800" loading="lazy" decoding="async" />
+            </button>
+            <p class="plate__caption">Planche 12</p>
+          </li>
         </ul>
       </section>
 
       <!-- Expérimentations : maquette (prototype 3D) et matériaux vivants (essai de culture). -->
       <section class="section" id="experimentations" aria-labelledby="experimentations-titre">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">03</p>
+          <p class="section-index" aria-hidden="true">04</p>
           <h2 class="section-head__title" id="experimentations-titre">Expérimentations</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
+          <p class="section-head__intro">
+            J’ai aménagé un petit laboratoire domestique pour observer les lichens à l’aide d’outils scientifiques,
+            notamment un microscope et des dispositifs de grossissement.
+          </p>
         </header>
+
+        <!-- Laboratoire domestique : échantillons en boîtes de Petri (agrandissement au clic). -->
+        <div class="lab">
+          <p class="work__kicker">Laboratoire domestique</p>
+          <div class="lab__layout" data-gallery>
+            <figure class="lab__feature" data-reveal>
+              <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/microscope.jpg" data-title="Laboratoire domestique · microscope numérique" aria-label="Agrandir : le microscope numérique du laboratoire">
+                <img src="/images/laboratoire/microscope-m.jpg" alt="Laboratoire domestique : microscope numérique dont l'écran montre un lichen en gros plan, une boîte de Petri sous l'objectif et, à côté, des prototypes imprimés en 3D" width="825" height="1100" loading="lazy" decoding="async" />
+              </button>
+              <figcaption class="plate__caption">Microscope numérique</figcaption>
+            </figure>
+            <ul class="lab__grid" role="list">
+              <li class="lab__item" data-reveal>
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-01.jpg" data-title="Laboratoire domestique · échantillon 01" aria-label="Agrandir : échantillon 01">
+                  <img src="/images/laboratoire/echantillon-01-m.jpg" alt="Échantillon 01 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                </button>
+                <p class="plate__caption">Échantillon 01</p>
+              </li>
+              <li class="lab__item" data-reveal>
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-02.jpg" data-title="Laboratoire domestique · échantillon 02" aria-label="Agrandir : échantillon 02">
+                  <img src="/images/laboratoire/echantillon-02-m.jpg" alt="Échantillon 02 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                </button>
+                <p class="plate__caption">Échantillon 02</p>
+              </li>
+              <li class="lab__item" data-reveal>
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-03.jpg" data-title="Laboratoire domestique · échantillon 03" aria-label="Agrandir : échantillon 03">
+                  <img src="/images/laboratoire/echantillon-03-m.jpg" alt="Échantillon 03 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                </button>
+                <p class="plate__caption">Échantillon 03</p>
+              </li>
+              <li class="lab__item" data-reveal>
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-04.jpg" data-title="Laboratoire domestique · échantillon 04" aria-label="Agrandir : échantillon 04">
+                  <img src="/images/laboratoire/echantillon-04-m.jpg" alt="Échantillon 04 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                </button>
+                <p class="plate__caption">Échantillon 04</p>
+              </li>
+              <li class="lab__item" data-reveal>
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-05.jpg" data-title="Laboratoire domestique · échantillon 05" aria-label="Agrandir : échantillon 05">
+                  <img src="/images/laboratoire/echantillon-05-m.jpg" alt="Échantillon 05 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                </button>
+                <p class="plate__caption">Échantillon 05</p>
+              </li>
+            </ul>
+          </div>
+        </div>
 
         <div class="works">
           <article class="work" id="maquettes" data-reveal>
@@ -238,18 +476,46 @@
           </article>
         </div>
       </section>
+
+      <!-- À propos : portrait en atelier et biographie. -->
+      <section class="section about" id="a-propos" aria-labelledby="a-propos-titre">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">05</p>
+          <h2 class="section-head__title" id="a-propos-titre">À propos</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </header>
+
+        <div class="about__grid">
+          <figure class="about__photo" data-reveal>
+            <img src="/images/ines-cherif-atelier.jpg" alt="Ines Cherif dans un atelier, consultant des échantillons de matériaux posés sur un îlot en marbre noir" width="453" height="631" loading="lazy" decoding="async" />
+          </figure>
+
+          <div class="about__text" data-reveal>
+            <p class="about__lead">
+              Ines Cherif est une designer et biomatérialiste basée à Montréal dont la pratique croise les arts,
+              le design, l’architecture et la lichénologie.
+            </p>
+            <p>
+              Ses recherches s’inscrivent dans le cadre d’un doctorat en études et pratiques des arts à l’UQAM.
+              Son projet de thèse, intitulé <cite>L’exploration du potentiel des lichens sur les surfaces architecturales
+              à Montréal</cite>, explore les liens entre les systèmes vivants «&nbsp;lichens&nbsp;», les surfaces
+              architecturales et les processus de création en design.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Pied de page : à propos et coordonnées (repris de l'ancienne page Contact). -->
+    <!-- Pied de page : coordonnées (reprises de l'ancienne page Contact). -->
     <footer class="site-footer" id="contact" aria-labelledby="contact-titre">
       <div class="footer__top" data-reveal>
-        <p class="section-index" aria-hidden="true">04</p>
+        <p class="section-index" aria-hidden="true">06</p>
         <h2 class="footer__title" id="contact-titre">Contact</h2>
         <a class="footer__mail" href="mailto:inescherifdesign@gmail.com">inescherifdesign@gmail.com</a>
       </div>
 
       <div class="footer__grid">
-        <div class="footer__about" id="a-propos">
+        <div class="footer__about">
           <img class="footer__photo" src="/images/ines-cherif.jpg" alt="Portrait d'Ines Cherif" width="513" height="600" loading="lazy" decoding="async" />
           <div>
             <p class="footer__name">Ines Cherif</p>
@@ -283,6 +549,7 @@
           <ul>
             <li><a href="#presentation">Présentation</a></li>
             <li><a href="#photographies">Photographies macroscopiques</a></li>
+            <li><a href="#carnet">Carnet d’observation</a></li>
             <li><a href="#maquettes">Maquettes</a></li>
             <li><a href="#materiaux">Matériaux vivants</a></li>
           </ul>

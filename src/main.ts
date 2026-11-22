@@ -134,11 +134,11 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-placeholder]').forEach((lin
   link.addEventListener('click', (event) => event.preventDefault());
 });
 
-/* Menu sur écran étroit : la ligne de huit rubriques devient un panneau plein écran. */
+/* Menu sur écran étroit : la ligne de rubriques devient un panneau plein écran. */
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const menuLabel = menuToggle?.querySelector('[data-menu-label]') ?? null;
-const wideNav = window.matchMedia('(min-width: 1280px)');
+const wideNav = window.matchMedia('(min-width: 900px)');
 
 function setMenu(open: boolean): void {
   if (!menu || !menuToggle) return;
@@ -161,6 +161,34 @@ document.addEventListener('keydown', (event) => {
 });
 wideNav.addEventListener('change', (event) => {
   if (event.matches) setMenu(false);
+  setGroup(false);
+});
+
+/* « Recherches » : menu déroulant sur grand écran (dans le panneau plein écran, il est toujours ouvert). */
+const navGroup = document.querySelector<HTMLElement>('[data-nav-group]');
+const navGroupToggle = navGroup?.querySelector<HTMLButtonElement>('[data-nav-group-toggle]') ?? null;
+
+function setGroup(open: boolean): void {
+  if (!navGroup || !navGroupToggle) return;
+  navGroup.classList.toggle('is-open', open);
+  navGroupToggle.setAttribute('aria-expanded', String(open));
+}
+
+navGroupToggle?.addEventListener('click', () => {
+  if (wideNav.matches) setGroup(!navGroup?.classList.contains('is-open'));
+});
+navGroup?.addEventListener('click', (event) => {
+  if ((event.target as Element).closest('a')) setGroup(false);
+});
+document.addEventListener('click', (event) => {
+  if (navGroup && !navGroup.contains(event.target as Node)) setGroup(false);
+});
+navGroup?.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navGroup.classList.contains('is-open')) {
+    event.stopPropagation();
+    setGroup(false);
+    navGroupToggle?.focus();
+  }
 });
 
 // La génération de la sculpture bloque le fil principal un instant :

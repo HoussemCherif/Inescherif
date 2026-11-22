@@ -28,9 +28,15 @@ if (motionQuery.matches || !('IntersectionObserver' in window)) {
 /* ---------- Agrandissement (boîte de dialogue native) ---------- */
 
 const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
-const shots = [...document.querySelectorAll<HTMLButtonElement>('[data-shot]')];
+const allShots = [...document.querySelectorAll<HTMLButtonElement>('[data-shot]')];
+/** Les flèches ne parcourent que la galerie de l'image ouverte (photographies ou carnet). */
+const galleryOf = (shot: HTMLButtonElement) => {
+  const root = shot.closest('[data-gallery]');
+  return root ? [...root.querySelectorAll<HTMLButtonElement>('[data-shot]')] : [shot];
+};
 
-if (dialog && shots.length && typeof dialog.showModal === 'function') {
+if (dialog && allShots.length && typeof dialog.showModal === 'function') {
+  let shots = allShots;
   const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
   const count = dialog.querySelector<HTMLElement>('[data-lightbox-count]')!;
   const title = dialog.querySelector<HTMLElement>('[data-lightbox-title]')!;
@@ -54,10 +60,11 @@ if (dialog && shots.length && typeof dialog.showModal === 'function') {
     title.textContent = shot.dataset.title ?? '';
   };
 
-  shots.forEach((shot, i) =>
+  allShots.forEach((shot) =>
     shot.addEventListener('click', () => {
       opener = shot;
-      show(i);
+      shots = galleryOf(shot);
+      show(shots.indexOf(shot));
       dialog.showModal();
       document.documentElement.dataset.lightboxOpen = '';
     }),
