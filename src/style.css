@@ -884,6 +884,16 @@ html:not([data-render]) .overview__rule {
   transition-delay: 0.12s;
 }
 
+/* ---------- Fil d'actualité (vide pour le moment) ---------- */
+
+.news .section-head {
+  margin-bottom: 0;
+}
+
+.news__empty {
+  color: var(--ink-muted);
+}
+
 /* ---------- À propos ---------- */
 
 /* Photo à gauche ; le texte démarre au même aplomb que le paragraphe du hero (52,6 %). */

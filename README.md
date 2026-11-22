@@ -1,6 +1,6 @@
 # Sculpture de lichen — landing page
 
-Page d'accueil plein écran sur fond noir (projet **Lichexplor**) : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. En-tête « INES CHERIF » à gauche, navigation à droite soulignée d'un trait blanc — Accueil, Présentation, Recherches (menu déroulant : Photographies macroscopiques, Carnet d'observation, Maquettes, Matériaux vivants), À propos, Contact — repliée en menu plein écran sous 900 px, grand titre LICHEXPLOR, texte d'intention en bas à droite.
+Page d'accueil plein écran sur fond noir (projet **Lichexplor**) : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. En-tête « INES CHERIF » à gauche, navigation à droite soulignée d'un trait blanc — Accueil, Présentation, Recherches (menu déroulant : Photographies macroscopiques, Carnet d'observation, Maquettes, Matériaux vivants), Fil d'actualité, À propos, Contact — repliée en menu plein écran sous 900 px, grand titre LICHEXPLOR, texte d'intention en bas à droite.
 
 Stack : **Vite 7 + TypeScript + Three.js (r180)**, sans framework. Aucune image ni modèle 3D externe : tout est calculé dans le navigateur.
 
@@ -68,8 +68,9 @@ scripts/inline-build.mjs   Production de la version monofichier
 - Section « Présentation » (`#presentation`, 01) : vidéo macro d'un lichen en boîte de Petri (`public/media/vue-ensemble.mp4`, reprise de l'ancien site v0) en fond plein écran, muette et en boucle ; textes « Définition » et « Le projet de recherche-création ». Téléchargée après l'affichage de la sculpture, lue seulement quand la section est visible, image fixe avec `prefers-reduced-motion`.
 - Section « Photographies macroscopiques » (`#photographies`, 02) : 23 macro-photographies (11 de l'ancien site, 12 du dossier « lichensphotosmacroscopique ») (`public/images/macro/`, version `-m` de 900 px pour la grille, 2000 px pour l'agrandissement). Clic → boîte de dialogue native (`<dialog>`) avec flèches, clavier (← → Échap) et balayage tactile (`src/sections.ts`).
 - Section « Expérimentations » (`#experimentations`, 04) : texte sur le laboratoire domestique, photo du microscope numérique et 5 échantillons en boîtes de Petri (`public/images/laboratoire/`, agrandissement au clic), puis Prototype 01 (`#maquettes`) et Essai de culture 01 (`#materiaux`).
-- Section « À propos » (`#a-propos`, 05) : portrait en atelier (`public/images/ines-cherif-atelier.jpg`) et biographie.
-- Pied de page « Contact » (`#contact`, 06) : courriel en grand, portrait, téléphone, LinkedIn, plan du site, mentions.
+- Section « Fil d'actualité » (`#actualites`, 05) : vide pour le moment (« À venir. »), prête à recevoir des publications.
+- Section « À propos » (`#a-propos`, 06) : portrait en atelier (`public/images/ines-cherif-atelier.jpg`) et biographie.
+- Pied de page « Contact » (`#contact`, 07) : courriel en grand, portrait, téléphone, LinkedIn, plan du site, mentions.
 - Section « Carnet d'observation » (`#carnet`, 03) : texte d'Ines, puis 15 images en colonnes (4 / 3 / 2 selon l'écran) aux proportions d'origine : 3 photos du carnet en cours et 12 planches dessinées (`public/images/carnet/`). Clic → agrandissement ; les flèches parcourent seulement le carnet.
 - Écran de chargement (styles en ligne dans `index.html`) affiché dès le premier rendu, pendant le téléchargement du script et le calcul de la sculpture ; retiré par `reveal()` dans `src/main.ts` à la première image, la navigation apparaît alors avec l'assemblage.
 - Niveau choisi selon l'appareil (cœurs, mémoire, écran tactile, `saveData`, GPU logiciel) : 60 000 / 28 000 / 13 000 particules.
