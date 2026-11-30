@@ -10,11 +10,13 @@ export default defineConfig({
     target: 'es2020',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
-    // Site à plusieurs pages : l'accueil et chaque article du fil d'actualité.
+    // Site à plusieurs pages : l'accueil, chaque article du fil d'actualité et les sous-rubriques de recherche.
     rollupOptions: {
       input: {
         main: 'index.html',
         carthage: 'actualites/carthage/index.html',
+        maquettes: 'recherches/maquettes/index.html',
+        materiaux: 'recherches/materiaux-vivants/index.html',
       },
     },
   },

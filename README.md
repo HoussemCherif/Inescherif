@@ -1,6 +1,6 @@
 # Sculpture de lichen — landing page
 
-Page d'accueil plein écran sur fond noir (projet **Lichexplor**) : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. En-tête « INES CHERIF » à gauche, navigation à droite soulignée d'un trait blanc — Accueil, Présentation, Recherches (menu déroulant : Photographies macroscopiques, Carnet de dessins, Maquettes, Matériaux vivants), Fil d'actualité, À propos, Contact — repliée en menu plein écran sous 900 px, grand titre LICHEXPLOR, texte d'intention en bas à droite.
+Page d'accueil plein écran sur fond noir (projet **Lichexplor**) : une sculpture de lichen générée procéduralement (≈ 60 000 particules sur ordinateur) s'assemble au chargement, flotte, tourne lentement et réagit au curseur. En-tête « INES CHERIF » à gauche, navigation à droite soulignée d'un trait blanc — Accueil, Présentation, Fil d'actualité, Recherches (menu déroulant : Photographies macroscopiques, Carnet de dessins, Maquettes 3D, Matériaux vivants), À propos, Contact — repliée en menu plein écran sous 900 px, grand titre LICHEXPLOR, texte d'intention en bas à droite.
 
 Stack : **Vite 7 + TypeScript + Three.js (r180)**, sans framework. Aucune image ni modèle 3D externe : tout est calculé dans le navigateur.
 
@@ -46,7 +46,9 @@ index.html                 Structure de la page, navigation, liens d'attente
 src/main.ts                Démarrage : WebGL ou repli, mouvement réduit, visibilité, HMR
 src/nav.ts                 Navigation commune (menu plein écran, menu déroulant « Recherches »)
 src/sections.ts            Apparition au défilement, agrandissement des photos
-src/article.ts             Script des pages d'article (sans la sculpture 3D)
+src/article.ts             Script des pages d'article et des sous-rubriques (sans la sculpture 3D)
+recherches/maquettes/      Page « Maquettes 3D » (Prototype 01, Prototype 02)
+recherches/materiaux-vivants/  Page « Matériaux vivants » (Essai de culture 01, MR01 – MR04)
 src/style.css              Mise en page, typographie, survols, responsive
 src/scene/generate.ts      Génération procédurale de la sculpture (forme, couleurs, AO)
 src/scene/shaders.ts       Shaders GLSL : sphères-imposteurs, assemblage, frémissement, curseur, fond
@@ -69,12 +71,12 @@ scripts/inline-build.mjs   Production de la version monofichier
 ## Performance et accessibilité
 
 - Section « Présentation » (`#presentation`, 01) : vidéo macro d'un lichen en boîte de Petri (`public/media/vue-ensemble.mp4`, reprise de l'ancien site v0) en fond plein écran, muette et en boucle ; textes « Définition » et « Le projet de recherche-création ». Téléchargée après l'affichage de la sculpture, lue seulement quand la section est visible, image fixe avec `prefers-reduced-motion`.
-- Section « Photographies macroscopiques » (`#photographies`, 02) : 23 macro-photographies (11 de l'ancien site, 12 du dossier « lichensphotosmacroscopique ») (`public/images/macro/`, version `-m` de 900 px pour la grille, 2000 px pour l'agrandissement). Chaque vignette porte le nom donné par Ines (repris dans l'agrandissement) ; clic → boîte de dialogue native (`<dialog>`) avec flèches, clavier (← → Échap) et balayage tactile (`src/sections.ts`).
-- Section « Expérimentations » (`#experimentations`, 04) : texte sur le laboratoire domestique, photo du microscope numérique et 5 échantillons en boîtes de Petri (`public/images/laboratoire/`, agrandissement au clic), puis Prototype 01 (`#maquettes`), Essai de culture 01 (`#materiaux`) et Prototype 02 (deux vues, sur toute la largeur).
-- Section « Fil d'actualité » (`#actualites`, 05) : une carte par article (miniature, lieu et date, titre, extrait, « Lire l'article »). Chaque article a sa propre page : `actualites/carthage/index.html` (« Carthage appartient aussi aux lichens », photos dans `public/images/actualites/carthage/`, script `src/article.ts`). Pour un nouvel article : créer `actualites/<nom>/index.html`, l'ajouter à `build.rollupOptions.input` dans `vite.config.ts`, puis ajouter sa carte dans `index.html`.
-- Section « À propos » (`#a-propos`, 06), sur fond vert lichen (#62683b, relevé sur le tronc de la photo) : portrait (`public/images/ines-cherif-portrait.jpg`) et biographie.
-- Pied de page « Contact » (`#contact`, 07) : courriel en grand, portrait, téléphone, LinkedIn, plan du site, mentions.
-- Section « Carnet de dessins » (`#carnet`, 03), sur fond blanc : 12 images en colonnes (4 / 3 / 2 selon l'écran) aux proportions d'origine : 12 planches dessinées (`public/images/carnet/`), sans légende. Clic → agrandissement ; les flèches parcourent seulement le carnet.
+- Section « Fil d'actualité » (`#actualites`, 02) : une carte par article (miniature, lieu et date, titre, extrait, « Lire l'article »). Chaque article a sa propre page : `actualites/carthage/index.html` (« Carthage appartient aussi aux lichens », photos dans `public/images/actualites/carthage/`, script `src/article.ts`, mention de droits en fin d'article). Pour un nouvel article : créer `actualites/<nom>/index.html`, l'ajouter à `build.rollupOptions.input` dans `vite.config.ts`, puis ajouter sa carte dans `index.html`.
+- Section « Photographies macroscopiques » (`#photographies`, 03) : 25 macro-photographies (`public/images/macro/`, version `-m` de 900 px pour la grille, pleine taille pour l'agrandissement), dont « Visage Parmelia sulcata » (en largeur) et « Tentacules du désir » au milieu. Chaque vignette porte le nom donné par Ines (repris dans l'agrandissement) ; clic → boîte de dialogue native (`<dialog>`) avec flèches, clavier (← → Échap) et balayage tactile (`src/sections.ts`). Mention de droits sous la grille.
+- Section « Carnet de dessins » (`#carnet`, 04), sur fond blanc : 12 planches dessinées en colonnes (4 / 3 / 2 selon l'écran) aux proportions d'origine (`public/images/carnet/`), sans légende. Clic → agrandissement ; les flèches parcourent seulement le carnet.
+- Section « Expérimentations » (`#experimentations`, 05) : texte sur le laboratoire domestique, photo du microscope numérique, échantillon 01 et MR01 – MR04 (`public/images/laboratoire/mr0*.jpg` : recentrés sur la boîte de Petri, même échelle, éclaircis), puis deux rectangles noirs cliquables « Maquettes 3D » (`#maquettes`) et « Matériaux vivants » (`#materiaux`) vers leurs pages.
+- Section « À propos » (`#a-propos`, 06), sur fond vert lichen (#62683b, relevé sur le tronc de la photo) : portrait (`public/images/ines-cherif-portrait.jpg`) et biographie ; marge réduite avant le pied de page.
+- Pied de page « Contact » (`#contact`, 07), identique sur toutes les pages : courriel en grand, portrait, téléphone, LinkedIn, plan du site, mention de droits d'auteur.
 - Écran de chargement (styles en ligne dans `index.html`) affiché dès le premier rendu, pendant le téléchargement du script et le calcul de la sculpture ; retiré par `reveal()` dans `src/main.ts` à la première image, la navigation apparaît alors avec l'assemblage.
 - Niveau choisi selon l'appareil (cœurs, mémoire, écran tactile, `saveData`, GPU logiciel) : 60 000 / 28 000 / 13 000 particules.
 - Ajustement dynamique : si le rendu passe sous ~44 images/s, la résolution puis la densité baissent (particules mélangées à la génération : la forme s'éclaircit uniformément, sans trou). Pas d'oscillation : une densité qui a posé problème n'est jamais retentée.

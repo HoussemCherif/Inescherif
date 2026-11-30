@@ -656,6 +656,12 @@ html:not([data-render]) .overview__rule {
   aspect-ratio: auto;
 }
 
+/* La photo large prend la hauteur de la rangée (fixée par ses voisines), quelle que soit sa proportion. */
+.shot--wide .shot__button {
+  position: absolute;
+  inset: 0;
+}
+
 .shot__button {
   position: relative;
   display: block;
@@ -833,6 +839,132 @@ html:not([data-render]) .overview__rule {
   transition-delay: 0.08s;
 }
 
+/* Étiquette MR01 – MR04 en bas à gauche de chaque échantillon. */
+.lab__item .plate__button,
+.mr-grid .plate__button {
+  position: relative;
+}
+
+.lab__label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: clamp(11px, 0.8vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+/* Sous-rubriques : deux rectangles noirs cliquables, titre blanc au centre. */
+.research-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 28px);
+  margin-top: clamp(48px, 8vh, 100px);
+}
+
+.research-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: clamp(180px, 26vh, 300px);
+  padding: 24px;
+  background: #000;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.5s var(--ease-out), background-color 0.5s var(--ease-out);
+}
+
+.research-link__title {
+  font-size: clamp(24px, 2.6vw, 52px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.research-link svg {
+  position: absolute;
+  right: clamp(16px, 1.6vw, 28px);
+  bottom: clamp(16px, 1.6vw, 28px);
+  width: clamp(20px, 1.6vw, 28px);
+  height: clamp(20px, 1.6vw, 28px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.research-link:hover,
+.research-link:focus-visible {
+  border-color: #fff;
+  background: #0d0d0d;
+}
+
+.research-link:hover svg,
+.research-link:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.research-link:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Pages Maquettes 3D et Matériaux vivants. */
+.research-page .works {
+  margin-top: clamp(8px, 2vh, 24px);
+}
+
+.work__media.work__media--light {
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2vw, 32px);
+  background: #e5e6ea;
+}
+
+.work__media.work__media--light img {
+  height: auto;
+  object-fit: contain;
+}
+
+.work__media > .plate__button {
+  height: 100%;
+}
+
+.mr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+  margin: 0 0 clamp(16px, 1.6vw, 26px);
+  padding: 0;
+  list-style: none;
+}
+
+.mr-grid .plate__button img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.js .mr-grid__item[data-reveal]:nth-child(even) {
+  transition-delay: 0.08s;
+}
+
+/* Mention de droits sous les galeries et les articles. */
+.rights-note {
+  max-width: 62em;
+  margin: clamp(28px, 4vh, 48px) 0 0;
+  font-size: clamp(12px, 0.85vw, 15px);
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
 
 .works {
   display: grid;
@@ -856,20 +988,6 @@ html:not([data-render]) .overview__rule {
 }
 
 /* Rendu 3D de petite taille : jamais agrandi au-delà de sa définition, centré sur son gris. */
-/* Prototype 02 : image large (deux vues côte à côte), sur toute la largeur et sans recadrage. */
-.work--wide {
-  grid-column: 1 / -1;
-}
-
-.work__media--wide {
-  aspect-ratio: 2048 / 859;
-  background: #e5e6ea;
-}
-
-.work__media--wide img {
-  object-fit: contain;
-}
-
 .work__media--render {
   display: grid;
   place-items: center;
@@ -1284,7 +1402,13 @@ html:not([data-render]) .overview__rule {
 .about {
   --ink-soft: #eef0e2;
   --ink-muted: rgb(255 255 255 / 0.78);
+  padding-bottom: clamp(40px, 6vh, 72px);
   background: #62683b;
+}
+
+/* Le pied de page Contact suit directement À propos : marge du haut réduite. */
+main:has(> .about:last-child) + .site-footer {
+  padding-top: clamp(40px, 6vh, 72px);
 }
 
 /* Portrait à gauche ; le texte garde l'aplomb des textes d'introduction du site (52,6 % de la largeur). */
@@ -1536,6 +1660,13 @@ html:not([data-render]) .overview__rule {
   margin: 0;
 }
 
+.footer__bottom .footer__rights {
+  flex-basis: 100%;
+  max-width: 72em;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
 .footer__bottom a {
   color: var(--ink-soft);
 }
@@ -1655,8 +1786,10 @@ html[data-lightbox-open] {
     columns: 3;
   }
 
+  /* Deux colonnes : « dense » comble le trou laissé avant une photo large. */
   .shots {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
   }
 
   .shot--wide {
@@ -1699,6 +1832,10 @@ html[data-lightbox-open] {
     gap: 8px;
   }
 
+
+  .research-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .works {
     grid-template-columns: minmax(0, 1fr);

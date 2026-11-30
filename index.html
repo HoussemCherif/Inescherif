@@ -67,7 +67,8 @@
             <li style="--i: 0"><a href="#accueil" aria-current="page">Accueil</a></li>
             <li style="--i: 1"><a href="#presentation">Présentation</a></li>
             <!-- Recherches : menu déroulant sur grand écran, groupe toujours ouvert dans le menu plein écran. -->
-            <li style="--i: 2" class="nav__group" data-nav-group>
+            <li style="--i: 2"><a href="#actualites">Fil d’actualité</a></li>
+            <li style="--i: 3" class="nav__group" data-nav-group>
               <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
                 Recherches
                 <!-- Icône : Tabler Icons (MIT), chevron-down -->
@@ -76,11 +77,10 @@
               <ul class="nav__sub" id="nav-recherches">
                 <li><a href="#photographies">Photographies macroscopiques</a></li>
                 <li><a href="#carnet">Carnet de dessins</a></li>
-                <li><a href="#maquettes">Maquettes</a></li>
-                <li><a href="#materiaux">Matériaux vivants</a></li>
+                <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
+                <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
               </ul>
             </li>
-            <li style="--i: 3"><a href="#actualites">Fil d’actualité</a></li>
             <li style="--i: 4"><a href="#a-propos">À propos</a></li>
             <li style="--i: 5" class="nav__contact"><a href="#contact">Contact</a></li>
           </ul>
@@ -142,10 +142,44 @@
         </div>
       </section>
 
+      <!-- Fil d'actualité : une carte par article (miniature, lieu et date, titre, extrait). Chaque article a sa propre page. -->
+      <section class="section news" id="actualites" aria-labelledby="actualites-titre">
+        <header class="section-head" data-reveal>
+          <p class="section-index" aria-hidden="true">02</p>
+          <h2 class="section-head__title" id="actualites-titre">Fil d’actualité</h2>
+          <span class="section-head__rule" aria-hidden="true"></span>
+        </header>
+
+        <ul class="news__list" role="list">
+          <li data-reveal>
+            <article class="news-card">
+              <a class="news-card__link" href="/actualites/carthage/">
+                <span class="news-card__media">
+                  <img src="/images/actualites/carthage/carthage-10-vignette.jpg" alt="" width="750" height="1000" loading="lazy" decoding="async" />
+                </span>
+                <span class="news-card__body">
+                  <span class="news-card__meta">Carthage, Tunisie · Printemps 2022</span>
+                  <h3 class="news-card__title" data-fit-lines><span class="title-line">Carthage appartient</span> <span class="title-line">aussi aux lichens</span></h3>
+                  <span class="news-card__excerpt">
+                    Au printemps 2022, j’étais en Tunisie pour rendre visite à mes parents. J’ai profité de cette occasion
+                    pour faire un petit tour et visiter les monuments historiques de la ville de Carthage.
+                  </span>
+                  <span class="news-card__more">
+                    Lire l’article
+                    <!-- Icône : Tabler Icons (MIT), arrow-right -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+                  </span>
+                </span>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </section>
+
       <!-- Photographies macroscopiques : grille, agrandissement au clic (boîte de dialogue en bas de page). -->
       <section class="section" id="photographies" aria-labelledby="photographies-titre">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">02</p>
+          <p class="section-index" aria-hidden="true">03</p>
           <h2 class="section-head__title" id="photographies-titre">Photographies macroscopiques</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
           <p class="section-head__intro">
@@ -155,9 +189,9 @@
 
         <ul class="shots" role="list" data-gallery>
             <li class="shot shot--wide" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/cladonia-ochrochlora.jpg" data-title="Un petit couple d’apothécies du Carignan regardant dans la même direction" aria-label="Agrandir : Un petit couple d’apothécies du Carignan regardant dans la même direction">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/cladonia-ochrochlora.jpg" data-title="Un couple d’apothécies du Carignan regardant dans la même direction" aria-label="Agrandir : Un couple d’apothécies du Carignan regardant dans la même direction">
                 <img class="shot__img" src="/images/macro/cladonia-ochrochlora-m.jpg" srcset="/images/macro/cladonia-ochrochlora-m.jpg 900w, /images/macro/cladonia-ochrochlora.jpg 2000w" sizes="(max-width: 1024px) 100vw, 66vw" alt="Cladonia ochrochlora : lichen vert vif aux structures en coupe" loading="lazy" decoding="async" />
-                <span class="shot__caption">Un petit couple d’apothécies du Carignan regardant dans la même direction</span>
+                <span class="shot__caption">Un couple d’apothécies du Carignan regardant dans la même direction</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -167,9 +201,9 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris.jpg" data-title="La petite rosace du Peltigera du Mont Saint-Hilaire" aria-label="Agrandir : La petite rosace du Peltigera du Mont Saint-Hilaire">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris.jpg" data-title="La petite rosace Peltigera du Mont Saint-Hilaire" aria-label="Agrandir : La petite rosace Peltigera du Mont Saint-Hilaire">
                 <img class="shot__img" src="/images/macro/foliace-gris-m.jpg" srcset="/images/macro/foliace-gris-m.jpg 900w, /images/macro/foliace-gris.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé gris avec de la mousse, sur fond blanc" loading="lazy" decoding="async" />
-                <span class="shot__caption">La petite rosace du Peltigera du Mont Saint-Hilaire</span>
+                <span class="shot__caption">La petite rosace Peltigera du Mont Saint-Hilaire</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -179,15 +213,15 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-gris.jpg" data-title="La petite bouche du Tremblay" aria-label="Agrandir : La petite bouche du Tremblay">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-gris.jpg" data-title="Les ventouses du Tremblay" aria-label="Agrandir : Les ventouses du Tremblay">
                 <img class="shot__img" src="/images/macro/jaune-gris-m.jpg" srcset="/images/macro/jaune-gris-m.jpg 900w, /images/macro/jaune-gris.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen aux apothécies orange et grises, détail macro" loading="lazy" decoding="async" />
-                <span class="shot__caption">La petite bouche du Tremblay</span>
+                <span class="shot__caption">Les ventouses du Tremblay</span>
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/brun-texture.jpg" data-title="Fragment trouvé à Sainte-Geneviève" aria-label="Agrandir : Fragment trouvé à Sainte-Geneviève">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/brun-texture.jpg" data-title="Fragment fossile trouvé à Sainte-Geneviève" aria-label="Agrandir : Fragment fossile trouvé à Sainte-Geneviève">
                 <img class="shot__img" src="/images/macro/brun-texture-m.jpg" srcset="/images/macro/brun-texture-m.jpg 900w, /images/macro/brun-texture.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen brun à la texture granulaire, sur fond blanc" loading="lazy" decoding="async" />
-                <span class="shot__caption">Fragment trouvé à Sainte-Geneviève</span>
+                <span class="shot__caption">Fragment fossile trouvé à Sainte-Geneviève</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -197,9 +231,9 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-gris-ecorce.jpg" data-title="Petit récif terrestre" aria-label="Agrandir : Petit récif terrestre">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-gris-ecorce.jpg" data-title="Récif terrestre" aria-label="Agrandir : Récif terrestre">
                 <img class="shot__img" src="/images/macro/vert-gris-ecorce-m.jpg" srcset="/images/macro/vert-gris-ecorce-m.jpg 900w, /images/macro/vert-gris-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert-gris sur écorce" loading="lazy" decoding="async" />
-                <span class="shot__caption">Petit récif terrestre</span>
+                <span class="shot__caption">Récif terrestre</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -209,21 +243,34 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-vert-ecorce.jpg" data-title="Carte verte du centre-ville micro-paysage" aria-label="Agrandir : Carte verte du centre-ville micro-paysage">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/jaune-vert-ecorce.jpg" data-title="Carte verte du centre-ville" aria-label="Agrandir : Carte verte du centre-ville">
                 <img class="shot__img" src="/images/macro/jaune-vert-ecorce-m.jpg" srcset="/images/macro/jaune-vert-ecorce-m.jpg 900w, /images/macro/jaune-vert-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen jaune-vert sur écorce texturée" loading="lazy" decoding="async" />
-                <span class="shot__caption">Carte verte du centre-ville micro-paysage</span>
+                <span class="shot__caption">Carte verte du centre-ville</span>
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-foliace.jpg" data-title="Petite rosace aux mains levées" aria-label="Agrandir : Petite rosace aux mains levées">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-foliace.jpg" data-title="Rosace aux mains levées" aria-label="Agrandir : Rosace aux mains levées">
                 <img class="shot__img" src="/images/macro/vert-foliace-m.jpg" srcset="/images/macro/vert-foliace-m.jpg 900w, /images/macro/vert-foliace.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert foliacé sur fond blanc" loading="lazy" decoding="async" />
-                <span class="shot__caption">Petite rosace aux mains levées</span>
+                <span class="shot__caption">Rosace aux mains levées</span>
               </button>
             </li>
             <li class="shot" data-reveal>
               <button class="shot__button" type="button" data-shot data-full="/images/macro/punctelia-bolliana.jpg" data-title="Bouquet imparfait du cap Saint-Jacques" aria-label="Agrandir : Bouquet imparfait du cap Saint-Jacques">
                 <img class="shot__img" src="/images/macro/punctelia-bolliana-m.jpg" srcset="/images/macro/punctelia-bolliana-m.jpg 900w, /images/macro/punctelia-bolliana.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Punctelia bolliana : lobes foliacés gris aux bords relevés, en gros plan" loading="lazy" decoding="async" />
                 <span class="shot__caption">Bouquet imparfait du cap Saint-Jacques</span>
+              </button>
+            </li>
+            <!-- Deux photos ajoutées au milieu de la collection ; la première, en largeur, complète la rangée. -->
+            <li class="shot shot--wide" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/visage-parmelia-sulcata.jpg" data-title="Visage Parmelia sulcata" aria-label="Agrandir : Visage Parmelia sulcata">
+                <img class="shot__img" src="/images/macro/visage-parmelia-sulcata-m.jpg" srcset="/images/macro/visage-parmelia-sulcata-m.jpg 900w, /images/macro/visage-parmelia-sulcata.jpg 1430w" sizes="(max-width: 1024px) 100vw, 66vw" alt="Parmelia sulcata : lobes gris pâle séparés par des fissures sombres, en très gros plan" loading="lazy" decoding="async" />
+                <span class="shot__caption">Visage Parmelia sulcata</span>
+              </button>
+            </li>
+            <li class="shot" data-reveal>
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/tentacules-desir.jpg" data-title="Tentacules du désir" aria-label="Agrandir : Tentacules du désir">
+                <img class="shot__img" src="/images/macro/tentacules-desir-m.jpg" srcset="/images/macro/tentacules-desir-m.jpg 900w, /images/macro/tentacules-desir.jpg 1430w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert granuleux d’où sortent de fines tiges pâles et recourbées, sur fond blanc" loading="lazy" decoding="async" />
+                <span class="shot__caption">Tentacules du désir</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -251,9 +298,9 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris-bleu.jpg" data-title="Petit poumon du Bois-de-Liesse" aria-label="Agrandir : Petit poumon du Bois-de-Liesse">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/foliace-gris-bleu.jpg" data-title="Poumon fumeur du Bois-de-Liesse" aria-label="Agrandir : Poumon fumeur du Bois-de-Liesse">
                 <img class="shot__img" src="/images/macro/foliace-gris-bleu-m.jpg" srcset="/images/macro/foliace-gris-bleu-m.jpg 856w, /images/macro/foliace-gris-bleu.jpg 1902w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen foliacé gris-bleu aux lobes enroulés, sur fond blanc" loading="lazy" decoding="async" />
-                <span class="shot__caption">Petit poumon du Bois-de-Liesse</span>
+                <span class="shot__caption">Poumon fumeur du Bois-de-Liesse</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -263,9 +310,9 @@
               </button>
             </li>
             <li class="shot" data-reveal>
-              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-pale-ecorce.jpg" data-title="Pièce fragmentée d’un paysage" aria-label="Agrandir : Pièce fragmentée d’un paysage">
+              <button class="shot__button" type="button" data-shot data-full="/images/macro/vert-pale-ecorce.jpg" data-title="Illusion amazonienne" aria-label="Agrandir : Illusion amazonienne">
                 <img class="shot__img" src="/images/macro/vert-pale-ecorce-m.jpg" srcset="/images/macro/vert-pale-ecorce-m.jpg 900w, /images/macro/vert-pale-ecorce.jpg 2000w" sizes="(max-width: 1024px) 50vw, 33vw" alt="Lichen vert pâle couvrant une écorce sombre" loading="lazy" decoding="async" />
-                <span class="shot__caption">Pièce fragmentée d’un paysage</span>
+                <span class="shot__caption">Illusion amazonienne</span>
               </button>
             </li>
             <li class="shot" data-reveal>
@@ -293,12 +340,17 @@
               </button>
             </li>
         </ul>
+
+        <p class="rights-note">
+          © Ines Cherif — Tous droits réservés. Ces photographies ne peuvent être reproduites, diffusées ou utilisées,
+          en tout ou en partie, sans l’autorisation écrite de l’autrice.
+        </p>
       </section>
 
       <!-- Carnet de dessins : texte, puis photos du carnet et planches dessinées (proportions d'origine, agrandissement au clic). -->
       <section class="section carnet" id="carnet" aria-labelledby="carnet-titre">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">03</p>
+          <p class="section-index" aria-hidden="true">04</p>
           <h2 class="section-head__title" id="carnet-titre">Carnet de dessins</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
         </header>
@@ -367,10 +419,10 @@
         </ul>
       </section>
 
-      <!-- Expérimentations : maquette (prototype 3D) et matériaux vivants (essai de culture). -->
+      <!-- Expérimentations : laboratoire domestique (microscope, échantillon, MR01–MR04) et liens vers les sous-rubriques Maquettes 3D et Matériaux vivants. -->
       <section class="section" id="experimentations" aria-labelledby="experimentations-titre">
         <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">04</p>
+          <p class="section-index" aria-hidden="true">05</p>
           <h2 class="section-head__title" id="experimentations-titre">Expérimentations</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
           <p class="section-head__intro">
@@ -396,89 +448,45 @@
                 </button>
               </li>
               <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-02.jpg" aria-label="Agrandir : échantillon 02">
-                  <img src="/images/laboratoire/echantillon-02-m.jpg" alt="Échantillon 02 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr01.jpg" data-title="MR01" aria-label="Agrandir : MR01">
+                  <img src="/images/laboratoire/mr01-m.jpg" alt="MR01 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
+                  <span class="lab__label">MR01</span>
                 </button>
               </li>
               <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-03.jpg" aria-label="Agrandir : échantillon 03">
-                  <img src="/images/laboratoire/echantillon-03-m.jpg" alt="Échantillon 03 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr02.jpg" data-title="MR02" aria-label="Agrandir : MR02">
+                  <img src="/images/laboratoire/mr02-m.jpg" alt="MR02 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
+                  <span class="lab__label">MR02</span>
                 </button>
               </li>
               <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-04.jpg" aria-label="Agrandir : échantillon 04">
-                  <img src="/images/laboratoire/echantillon-04-m.jpg" alt="Échantillon 04 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr03.jpg" data-title="MR03" aria-label="Agrandir : MR03">
+                  <img src="/images/laboratoire/mr03-m.jpg" alt="MR03 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
+                  <span class="lab__label">MR03</span>
                 </button>
               </li>
               <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-05.jpg" aria-label="Agrandir : échantillon 05">
-                  <img src="/images/laboratoire/echantillon-05-m.jpg" alt="Échantillon 05 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
+                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr04.jpg" data-title="MR04" aria-label="Agrandir : MR04">
+                  <img src="/images/laboratoire/mr04-m.jpg" alt="MR04 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
+                  <span class="lab__label">MR04</span>
                 </button>
               </li>
             </ul>
           </div>
         </div>
 
-        <div class="works">
-          <article class="work" id="maquettes" data-reveal>
-            <div class="work__media work__media--render">
-              <img src="/images/prototype-01.jpg" alt="Prototype 01 : structure arborescente inspirée du lichen, modélisée en 3D, posée sur un socle" width="413" height="294" loading="lazy" decoding="async" />
-            </div>
-            <p class="work__kicker">Maquettes · Modélisation 3D</p>
-            <h3 class="work__title">Prototype 01</h3>
-          </article>
-
-          <article class="work" id="materiaux" data-reveal>
-            <div class="work__media">
-              <img src="/images/essai-culture-01.jpg" alt="Essai de culture 01 : fragments de lichen en culture dans une boîte de Petri" width="998" height="1200" loading="lazy" decoding="async" />
-            </div>
-            <p class="work__kicker">Matériaux vivants · Culture</p>
-            <h3 class="work__title">Essai de culture 01</h3>
-          </article>
-
-          <!-- Prototype 02 : vue en perspective et vue de dessus du même panneau, sur toute la largeur. -->
-          <article class="work work--wide" data-reveal>
-            <div class="work__media work__media--wide">
-              <img src="/images/prototype-02.jpg" alt="Prototype 02 : panneau carré modélisé en 3D, couvert d'alvéoles rondes de tailles variées inspirées des apothécies de lichen, en perspective et vu de dessus" width="2048" height="859" loading="lazy" decoding="async" />
-            </div>
-            <p class="work__kicker">Maquettes · Modélisation 3D</p>
-            <h3 class="work__title">Prototype 02</h3>
-          </article>
+        <!-- Sous-rubriques : rectangles noirs cliquables, chacun mène à sa page. -->
+        <div class="research-links">
+          <a class="research-link" id="maquettes" href="/recherches/maquettes/">
+            <span class="research-link__title">Maquettes 3D</span>
+            <!-- Icône : Tabler Icons (MIT), arrow-right -->
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+          </a>
+          <a class="research-link" id="materiaux" href="/recherches/materiaux-vivants/">
+            <span class="research-link__title">Matériaux vivants</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+          </a>
         </div>
-      </section>
-
-      <!-- Fil d'actualité : une carte par article (miniature, lieu et date, titre, extrait). Chaque article a sa propre page. -->
-      <section class="section news" id="actualites" aria-labelledby="actualites-titre">
-        <header class="section-head" data-reveal>
-          <p class="section-index" aria-hidden="true">05</p>
-          <h2 class="section-head__title" id="actualites-titre">Fil d’actualité</h2>
-          <span class="section-head__rule" aria-hidden="true"></span>
-        </header>
-
-        <ul class="news__list" role="list">
-          <li data-reveal>
-            <article class="news-card">
-              <a class="news-card__link" href="/actualites/carthage/">
-                <span class="news-card__media">
-                  <img src="/images/actualites/carthage/carthage-10-vignette.jpg" alt="" width="750" height="1000" loading="lazy" decoding="async" />
-                </span>
-                <span class="news-card__body">
-                  <span class="news-card__meta">Carthage, Tunisie · Printemps 2022</span>
-                  <h3 class="news-card__title" data-fit-lines><span class="title-line">Carthage appartient</span> <span class="title-line">aussi aux lichens</span></h3>
-                  <span class="news-card__excerpt">
-                    Au printemps 2022, j’étais en Tunisie pour rendre visite à mes parents. J’ai profité de cette occasion
-                    pour faire un petit tour et visiter les monuments historiques de la ville de Carthage.
-                  </span>
-                  <span class="news-card__more">
-                    Lire l’article
-                    <!-- Icône : Tabler Icons (MIT), arrow-right -->
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
-                  </span>
-                </span>
-              </a>
-            </article>
-          </li>
-        </ul>
       </section>
 
       <!-- À propos : portrait et biographie, sur fond vert lichen. -->
@@ -552,17 +560,22 @@
           <p class="footer__label">Explorer</p>
           <ul>
             <li><a href="#presentation">Présentation</a></li>
+            <li><a href="#actualites">Fil d’actualité</a></li>
             <li><a href="#photographies">Photographies macroscopiques</a></li>
             <li><a href="#carnet">Carnet de dessins</a></li>
-            <li><a href="#maquettes">Maquettes</a></li>
-            <li><a href="#materiaux">Matériaux vivants</a></li>
-            <li><a href="#actualites">Fil d’actualité</a></li>
+            <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
+            <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer__bottom">
         <p>© 2026 Ines Cherif — Tous droits réservés</p>
+        <p class="footer__rights">
+          L’ensemble des contenus de ce site (photographies, dessins, textes, articles et modélisations) est protégé
+          par le droit d’auteur. Toute reproduction, diffusion ou utilisation, totale ou partielle, sans l’autorisation
+          écrite préalable d’Ines Cherif est interdite.
+        </p>
       </div>
     </footer>
 

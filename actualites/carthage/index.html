@@ -32,7 +32,8 @@
             <li style="--i: 0"><a href="/#accueil">Accueil</a></li>
             <li style="--i: 1"><a href="/#presentation">Présentation</a></li>
             <!-- Recherches : menu déroulant sur grand écran, groupe toujours ouvert dans le menu plein écran. -->
-            <li style="--i: 2" class="nav__group" data-nav-group>
+            <li style="--i: 2"><a href="/#actualites">Fil d’actualité</a></li>
+            <li style="--i: 3" class="nav__group" data-nav-group>
               <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
                 Recherches
                 <!-- Icône : Tabler Icons (MIT), chevron-down -->
@@ -41,11 +42,10 @@
               <ul class="nav__sub" id="nav-recherches">
                 <li><a href="/#photographies">Photographies macroscopiques</a></li>
                 <li><a href="/#carnet">Carnet de dessins</a></li>
-                <li><a href="/#maquettes">Maquettes</a></li>
-                <li><a href="/#materiaux">Matériaux vivants</a></li>
+                <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
+                <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
               </ul>
             </li>
-            <li style="--i: 3"><a href="/#actualites">Fil d’actualité</a></li>
             <li style="--i: 4"><a href="/#a-propos">À propos</a></li>
             <li style="--i: 5" class="nav__contact"><a href="/#contact">Contact</a></li>
           </ul>
@@ -211,6 +211,11 @@
           </ul>
         </section>
 
+        <p class="rights-note">
+          Texte et photographies © Ines Cherif — Tous droits réservés. Toute reproduction, diffusion ou utilisation
+          de cet article ou de ses photographies, en tout ou en partie, est interdite sans l’autorisation écrite de l’autrice.
+        </p>
+
         <p class="article-end">
           <a class="article-back" href="/#actualites">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
@@ -260,17 +265,22 @@
           <p class="footer__label">Explorer</p>
           <ul>
             <li><a href="/#presentation">Présentation</a></li>
+            <li><a href="/#actualites">Fil d’actualité</a></li>
             <li><a href="/#photographies">Photographies macroscopiques</a></li>
             <li><a href="/#carnet">Carnet de dessins</a></li>
-            <li><a href="/#maquettes">Maquettes</a></li>
-            <li><a href="/#materiaux">Matériaux vivants</a></li>
-            <li><a href="/#actualites">Fil d’actualité</a></li>
+            <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
+            <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
           </ul>
         </nav>
       </div>
 
       <div class="footer__bottom">
         <p>© 2026 Ines Cherif — Tous droits réservés</p>
+        <p class="footer__rights">
+          L’ensemble des contenus de ce site (photographies, dessins, textes, articles et modélisations) est protégé
+          par le droit d’auteur. Toute reproduction, diffusion ou utilisation, totale ou partielle, sans l’autorisation
+          écrite préalable d’Ines Cherif est interdite.
+        </p>
       </div>
     </footer>
 
