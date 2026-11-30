@@ -1074,7 +1074,8 @@ html:not([data-render]) .overview__rule {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  /* Bannière : cadrée sur la pierre couverte de lichens, sous les arbres. */
+  object-position: 50% 58%;
 }
 
 /* Le texte commence au même aplomb que les textes d'introduction du site (52,6 %). */
