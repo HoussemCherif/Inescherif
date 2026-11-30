@@ -105,3 +105,35 @@ if (dialog && allShots.length && typeof dialog.showModal === 'function') {
     opener?.focus({ preventScroll: true });
   });
 }
+
+/* ---------- Titres sur deux lignes de même largeur ---------- */
+
+/**
+ * Pour chaque titre [data-fit-lines], les lignes plus courtes reçoivent un léger espacement
+ * des lettres afin de se terminer au même bord que la plus longue (aucun trou entre les mots).
+ */
+function fitLines(title: HTMLElement): void {
+  const lines = [...title.querySelectorAll<HTMLElement>('.title-line')];
+  lines.forEach((line) => (line.style.letterSpacing = ''));
+  const widths = lines.map((line) => line.getBoundingClientRect().width);
+  const target = Math.max(...widths);
+  lines.forEach((line, i) => {
+    const chars = (line.textContent ?? '').length;
+    if (chars < 2 || target - widths[i] < 1) return;
+    const base = parseFloat(getComputedStyle(line).letterSpacing) || 0;
+    // L'espacement s'ajoute après chaque lettre, la dernière comprise : on le répartit sur n lettres.
+    line.style.letterSpacing = `${base + (target - widths[i]) / chars}px`;
+  });
+}
+
+const fitTitles = document.querySelectorAll<HTMLElement>('[data-fit-lines]');
+if (fitTitles.length) {
+  const refit = () => fitTitles.forEach(fitLines);
+  refit();
+  document.fonts?.ready.then(refit);
+  let frame = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(refit);
+  });
+}

@@ -682,29 +682,6 @@ html:not([data-render]) .overview__rule {
     filter 0.6s var(--ease-out);
 }
 
-/* Légende en bas à gauche, sur un voile sombre. */
-.shot__caption {
-  position: absolute;
-  inset: auto 0 0;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  padding: clamp(40px, 5vw, 80px) clamp(14px, 1.4vw, 24px) clamp(12px, 1.2vw, 20px);
-  background: linear-gradient(to top, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0));
-  font-size: clamp(13px, 0.95vw, 18px);
-  font-weight: 500;
-  line-height: 1.25;
-  /* Lisible aussi sur les photos à fond blanc. */
-  text-shadow: 0 1px 10px rgb(0 0 0 / 0.55);
-}
-
-.shot__index {
-  flex: none;
-  font-size: 0.78em;
-  letter-spacing: 0.14em;
-  color: rgb(255 255 255 / 0.72);
-}
-
 .shot__button:hover .shot__img,
 .shot__button:focus-visible .shot__img {
   transform: scale(1.045);
@@ -884,40 +861,376 @@ html:not([data-render]) .overview__rule {
   transition-delay: 0.12s;
 }
 
-/* ---------- Fil d'actualité (vide pour le moment) ---------- */
+/* ---------- Fil d'actualité : cartes d'article ---------- */
 
-.news .section-head {
-  margin-bottom: 0;
+.news__list {
+  display: grid;
+  gap: clamp(28px, 4vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.news__empty {
+/* Miniature à gauche, texte à droite ; toute la carte est cliquable. */
+.news-card__link {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 80px);
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.news-card__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0d0d0d;
+}
+
+.news-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease-out);
+}
+
+.news-card__body {
+  display: grid;
+  gap: clamp(12px, 1.6vh, 20px);
+  justify-items: start;
+}
+
+.news-card__meta {
+  font-size: clamp(11px, 0.78vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--ink-muted);
+}
+
+.news-card__title {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.news-card__excerpt {
+  max-width: 34em;
+  font-family: var(--font-text);
+  font-size: clamp(15px, 1.2vw, 24px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.news-card__more {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+  font-size: clamp(14px, 1vw, 19px);
+  font-weight: 500;
+}
+
+.news-card__more::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.4);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.news-card__more svg,
+.article-back svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.news-card__link:hover .news-card__media img,
+.news-card__link:focus-visible .news-card__media img {
+  transform: scale(1.04);
+}
+
+.news-card__link:hover .news-card__more::after,
+.news-card__link:focus-visible .news-card__more::after {
+  transform: none;
+}
+
+.news-card__link:hover .news-card__more svg,
+.news-card__link:focus-visible .news-card__more svg {
+  transform: translateX(4px);
+}
+
+.news-card__link:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 6px;
+}
+
+/* ---------- Page d'article ---------- */
+
+.article {
+  padding: calc(clamp(120px, 18vh, 200px) + env(safe-area-inset-top, 0px)) max(var(--gutter-right), env(safe-area-inset-right, 0px))
+    clamp(80px, 12vh, 160px) max(var(--gutter-x), env(safe-area-inset-left, 0px));
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-soft);
+  font-size: clamp(13px, 0.9vw, 17px);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color 0.4s var(--ease-out);
+}
+
+.article-back:hover,
+.article-back:focus-visible {
+  color: var(--ink);
+}
+
+.article-back:hover svg,
+.article-back:focus-visible svg {
+  transform: translateX(-4px);
+}
+
+.article-back:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.article-meta {
+  margin: clamp(36px, 6vh, 72px) 0 clamp(12px, 1.6vh, 20px);
+  font-size: clamp(11px, 0.78vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Titre sur deux lignes de même largeur : chaque ligne est un bloc ; src/sections.ts espace
+   légèrement les lettres de la plus courte pour qu'elle finisse au même bord (pas de trou entre les mots). */
+.article-title,
+.news-card__title {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.title-line {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.article-title {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 132px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  animation: rise-in 1.2s var(--ease-out) 0.15s both;
+}
+
+.article-rule {
+  display: block;
+  height: 1px;
+  margin: clamp(22px, 3vh, 40px) 0 clamp(32px, 5vh, 64px);
+  background: var(--line);
+  transform-origin: 0 50%;
+  animation: rule-in 1.4s var(--ease-reveal) 0.35s both;
+}
+
+/* Photo de couverture en bandeau. */
+.article-cover {
+  margin: 0 0 clamp(48px, 8vh, 110px);
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background: #0d0d0d;
+  animation: fade-in 1.4s var(--ease-out) 0.3s both;
+}
+
+.article-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Le texte commence au même aplomb que les textes d'introduction du site (52,6 %). */
+.article-text {
+  max-width: 38em;
+  margin: 0 0 clamp(48px, 8vh, 100px) calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)));
+  font-family: var(--font-text);
+  font-size: clamp(16px, 1.25vw, 26px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.article-text p {
+  margin: 0;
+}
+
+/* Texte d'un seul tenant : simple respiration entre les paragraphes. */
+.article-text p + p {
+  margin-top: 1.25em;
+}
+
+.article-lead {
+  font-size: 1.22em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.article-text sup {
+  font-size: 0.65em;
+  line-height: 0;
+}
+
+/* Appel de note dans le texte et note en fin d'article. */
+.note-ref a {
+  margin-left: 0.1em;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.note-ref a:hover,
+.note-ref a:focus-visible {
+  text-decoration: underline;
+}
+
+.article-notes {
+  max-width: 38em;
+  margin: 0 0 clamp(48px, 8vh, 100px) calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)));
+  padding-top: clamp(18px, 2.4vh, 28px);
+  border-top: 1px solid var(--rule);
+}
+
+.article-notes ol {
+  margin: 0;
+  padding-left: 1.4em;
+  font-family: var(--font-text);
+  font-size: clamp(14px, 1vw, 19px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.article-notes li::marker {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.article-notes a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  border-radius: 2px;
+}
+
+.article-notes a.note-back {
+  margin-left: 6px;
+  text-decoration: none;
+  color: var(--ink-muted);
+}
+
+.note-ref a:focus-visible,
+.article-notes a:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* La note se repère en arrivant depuis l'appel (et l'en-tête ne la masque pas). */
+#note-1,
+#appel-1 {
+  scroll-margin-top: 120px;
+}
+
+.article-notes li:target {
+  color: var(--ink);
+}
+
+.article-gallery {
+  margin-top: clamp(24px, 4vh, 48px);
+}
+
+.article-end {
+  margin: clamp(32px, 6vh, 72px) 0 0;
+}
+
+/* L'en-tête des articles apparaît sans attendre (pas d'écran de chargement sur ces pages). */
+[data-page='article'] .site-header__rule {
+  animation-delay: 0.1s;
+}
+
+[data-page='article'] .brand,
+[data-page='article'] .menu-toggle {
+  animation-delay: 0.2s;
+}
+
+[data-page='article'] .nav__list > li {
+  animation-delay: calc(0.25s + var(--i, 0) * 50ms);
+}
+
+@media (max-width: 720px) {
+  .news-card__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .article-title {
+    font-size: calc((100vw - 2 * var(--gutter-x)) * 0.068);
+  }
+
+  .news-card__title {
+    font-size: calc((100vw - 2 * var(--gutter-x)) * 0.068);
+  }
+
+  .article-text,
+  .article-notes {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-title,
+  .article-rule,
+  .article-cover {
+    animation: none;
+  }
 }
 
 /* ---------- À propos ---------- */
 
-/* Photo à gauche ; le texte démarre au même aplomb que le paragraphe du hero (52,6 %). */
+/* Texte seul, au même aplomb que les textes d'introduction du site (52,6 % de la largeur). */
 .about__grid {
-  --about-gap: clamp(32px, 4vw, 96px);
-  display: grid;
-  grid-template-columns:
-    minmax(0, calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)) - var(--about-gap)))
-    minmax(0, 1fr);
-  gap: var(--about-gap);
-  align-items: start;
-}
-
-.about__photo {
-  width: min(100%, 460px);
-  margin: 0;
-}
-
-.about__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 453 / 631;
-  object-fit: cover;
+  margin-left: calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)));
 }
 
 .about__text {
@@ -1302,18 +1615,13 @@ html[data-lightbox-open] {
   }
 
   .about__grid {
-    grid-template-columns: minmax(0, 1fr);
+    margin-left: 0;
   }
 
   .shots {
     gap: 8px;
   }
 
-  .shot__caption {
-    padding: 34px 10px 10px;
-    font-size: 12px;
-    gap: 8px;
-  }
 
   .works {
     grid-template-columns: minmax(0, 1fr);
