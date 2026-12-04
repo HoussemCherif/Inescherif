@@ -347,12 +347,15 @@
         </p>
       </section>
 
-      <!-- Carnet de dessins : texte, puis photos du carnet et planches dessinées (proportions d'origine, agrandissement au clic). -->
+      <!-- Carnet de dessins, sur fond noir : planches aux proportions d'origine ; les dessins sur papier blanc sont inversés (trait clair sur noir), les dessins bruns restent tels quels. -->
       <section class="section carnet" id="carnet" aria-labelledby="carnet-titre">
         <header class="section-head" data-reveal>
           <p class="section-index" aria-hidden="true">04</p>
           <h2 class="section-head__title" id="carnet-titre">Carnet de dessins</h2>
           <span class="section-head__rule" aria-hidden="true"></span>
+          <p class="section-head__intro">
+            Dessins réalisés au crayon, puis retravaillés numériquement.
+          </p>
         </header>
 
         <ul class="plates" role="list" data-gallery>
@@ -378,12 +381,12 @@
           </li>
           <li class="plate" data-reveal>
             <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-05.jpg" aria-label="Agrandir l’image 05 du carnet">
-              <img src="/images/carnet/planche-05-m.jpg" alt="Dessin au crayon noir d'un lichen aux ramifications rayonnantes" width="532" height="800" loading="lazy" decoding="async" />
+              <img src="/images/carnet/planche-05-m.jpg" alt="Dessin au trait blanc sur fond noir d'un lichen aux ramifications rayonnantes" width="532" height="800" loading="lazy" decoding="async" />
             </button>
           </li>
           <li class="plate" data-reveal>
             <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-06.jpg" aria-label="Agrandir l’image 06 du carnet">
-              <img src="/images/carnet/planche-06-m.jpg" alt="Dessin au crayon de lichens en forme de coupes" width="541" height="800" loading="lazy" decoding="async" />
+              <img src="/images/carnet/planche-06-m.jpg" alt="Dessin au trait blanc sur fond noir de lichens en forme de coupes" width="541" height="800" loading="lazy" decoding="async" />
             </button>
           </li>
           <li class="plate" data-reveal>
@@ -403,17 +406,17 @@
           </li>
           <li class="plate" data-reveal>
             <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-10.jpg" aria-label="Agrandir l’image 10 du carnet">
-              <img src="/images/carnet/planche-10-m.jpg" alt="Coupe microscopique d'un lichen dessinée au crayon, avec les couches annotées" width="691" height="800" loading="lazy" decoding="async" />
+              <img src="/images/carnet/planche-10-m.jpg" alt="Coupe microscopique d'un lichen dessinée en blanc sur fond noir, avec les couches annotées" width="691" height="800" loading="lazy" decoding="async" />
             </button>
           </li>
           <li class="plate" data-reveal>
             <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-11.jpg" aria-label="Agrandir l’image 11 du carnet">
-              <img src="/images/carnet/planche-11-m.jpg" alt="Page de carnet annotée : croquis de lichens et notes manuscrites" width="569" height="800" loading="lazy" decoding="async" />
+              <img src="/images/carnet/planche-11-m.jpg" alt="Page de carnet annotée en blanc sur fond noir : croquis de lichens et notes manuscrites" width="569" height="800" loading="lazy" decoding="async" />
             </button>
           </li>
           <li class="plate" data-reveal>
             <button class="plate__button" type="button" data-shot data-full="/images/carnet/planche-12.jpg" aria-label="Agrandir l’image 12 du carnet">
-              <img src="/images/carnet/planche-12-m.jpg" alt="Dessins au crayon de lichens ramifiés, en gris et en ocre" width="547" height="800" loading="lazy" decoding="async" />
+              <img src="/images/carnet/planche-12-m.jpg" alt="Dessins de lichens ramifiés, en blanc et en orangé sur fond noir" width="547" height="800" loading="lazy" decoding="async" />
             </button>
           </li>
         </ul>
@@ -431,61 +434,30 @@
           </p>
         </header>
 
-        <!-- Laboratoire domestique : échantillons en boîtes de Petri (agrandissement au clic). -->
+        <!-- Laboratoire domestique : le microscope à gauche ; à droite, les deux sous-rubriques (rectangles noirs cliquables).
+             Les matériaux (échantillon 01, MR01 – MR04) sont sur la page Matériaux vivants. -->
         <div class="lab">
           <p class="work__kicker">Laboratoire domestique</p>
-          <div class="lab__layout" data-gallery>
-            <figure class="lab__feature" data-reveal>
+          <div class="lab__layout">
+            <figure class="lab__feature" data-reveal data-gallery>
               <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/microscope.jpg" data-title="Laboratoire domestique · microscope numérique" aria-label="Agrandir : le microscope numérique du laboratoire">
-                <img src="/images/laboratoire/microscope.jpg" alt="Laboratoire domestique : microscope numérique dont l'écran montre un lichen en gros plan, une boîte de Petri sous l'objectif et, à côté, des prototypes imprimés en 3D" width="305" height="407" loading="lazy" decoding="async" />
+                <img src="/images/laboratoire/microscope-m.jpg" srcset="/images/laboratoire/microscope-m.jpg 825w, /images/laboratoire/microscope.jpg 1500w" sizes="(max-width: 720px) 100vw, 55vw" alt="Laboratoire domestique : microscope numérique dont l'écran montre un lichen en gros plan, une boîte de Petri sous l'objectif et, à côté, des prototypes imprimés en 3D" width="825" height="1100" loading="lazy" decoding="async" />
               </button>
               <figcaption class="plate__caption">Microscope numérique</figcaption>
             </figure>
-            <ul class="lab__grid" role="list">
-              <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/echantillon-01.jpg" aria-label="Agrandir : échantillon 01">
-                  <img src="/images/laboratoire/echantillon-01-m.jpg" alt="Échantillon 01 : lichens dans une boîte de Petri, vue du dessus" width="900" height="675" loading="lazy" decoding="async" />
-                </button>
-              </li>
-              <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr01.jpg" data-title="MR01" aria-label="Agrandir : MR01">
-                  <img src="/images/laboratoire/mr01-m.jpg" alt="MR01 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="lab__label">MR01</span>
-                </button>
-              </li>
-              <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr02.jpg" data-title="MR02" aria-label="Agrandir : MR02">
-                  <img src="/images/laboratoire/mr02-m.jpg" alt="MR02 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="lab__label">MR02</span>
-                </button>
-              </li>
-              <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr03.jpg" data-title="MR03" aria-label="Agrandir : MR03">
-                  <img src="/images/laboratoire/mr03-m.jpg" alt="MR03 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="lab__label">MR03</span>
-                </button>
-              </li>
-              <li class="lab__item" data-reveal>
-                <button class="plate__button" type="button" data-shot data-full="/images/laboratoire/mr04.jpg" data-title="MR04" aria-label="Agrandir : MR04">
-                  <img src="/images/laboratoire/mr04-m.jpg" alt="MR04 : échantillon en boîte de Petri, vue du dessus" width="800" height="600" loading="lazy" decoding="async" />
-                  <span class="lab__label">MR04</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- Sous-rubriques : rectangles noirs cliquables, chacun mène à sa page. -->
-        <div class="research-links">
-          <a class="research-link" id="maquettes" href="/recherches/maquettes/">
-            <span class="research-link__title">Maquettes 3D</span>
-            <!-- Icône : Tabler Icons (MIT), arrow-right -->
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
-          </a>
-          <a class="research-link" id="materiaux" href="/recherches/materiaux-vivants/">
-            <span class="research-link__title">Matériaux vivants</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
-          </a>
+            <div class="research-links">
+              <a class="research-link" id="maquettes" href="/recherches/maquettes/">
+                <span class="research-link__title">Maquettes 3D</span>
+                <!-- Icône : Tabler Icons (MIT), arrow-right -->
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+              </a>
+              <a class="research-link" id="materiaux" href="/recherches/materiaux-vivants/">
+                <span class="research-link__title">Matériaux vivants</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

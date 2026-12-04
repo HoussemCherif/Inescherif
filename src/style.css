@@ -721,31 +721,6 @@ html:not([data-render]) .overview__rule {
 
 /* ---------- Carnet de dessins ---------- */
 
-/* Fond blanc ; titre, trait et numéro en noir doux. */
-.carnet {
-  --sheet: #ffffff;
-  --sheet-ink: #141414;
-  --sheet-muted: #6b6b6b;
-  background: var(--sheet);
-  color: var(--sheet-ink);
-}
-
-.carnet .section-index {
-  color: var(--sheet-muted);
-}
-
-.carnet .section-head__rule {
-  background: var(--sheet-ink);
-}
-
-.carnet .plate__button {
-  background: rgb(0 0 0 / 0.05);
-}
-
-.carnet .plate__button:focus-visible {
-  outline-color: var(--sheet-ink);
-}
-
 /* Colonnes en maçonnerie : chaque dessin garde ses proportions d'origine (jamais recadré). */
 .plates {
   columns: 4;
@@ -799,8 +774,7 @@ html:not([data-render]) .overview__rule {
 
 /* ---------- Expérimentations ---------- */
 
-/* Laboratoire domestique : le microscope en grand à gauche, les échantillons à droite
-   (le premier en large, puis deux par deux). */
+/* Laboratoire domestique : le microscope à gauche, les deux sous-rubriques empilées à droite. */
 .lab__layout {
   display: grid;
   grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
@@ -817,30 +791,7 @@ html:not([data-render]) .overview__rule {
   object-fit: cover;
 }
 
-.lab__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 1.4vw, 28px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lab__item:first-child {
-  grid-column: 1 / -1;
-}
-
-.lab__item .plate__button img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.js .lab__item[data-reveal]:nth-child(even) {
-  transition-delay: 0.08s;
-}
-
 /* Étiquette MR01 – MR04 en bas à gauche de chaque échantillon. */
-.lab__item .plate__button,
 .mr-grid .plate__button {
   position: relative;
 }
@@ -861,9 +812,12 @@ html:not([data-render]) .overview__rule {
 /* Sous-rubriques : deux rectangles noirs cliquables, titre blanc au centre. */
 .research-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: clamp(10px, 1.4vw, 28px);
-  margin-top: clamp(48px, 8vh, 100px);
+}
+
+.lab__layout {
+  align-items: stretch;
 }
 
 .research-link {
@@ -945,6 +899,14 @@ html:not([data-render]) .overview__rule {
   margin: 0 0 clamp(16px, 1.6vw, 26px);
   padding: 0;
   list-style: none;
+}
+
+.work--full {
+  grid-column: 1 / -1;
+}
+
+.mr-grid--row {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .mr-grid .plate__button img {
@@ -1834,7 +1796,11 @@ html[data-lightbox-open] {
 
 
   .research-links {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .mr-grid--row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .works {
