@@ -3,11 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Carthage appartient aussi aux lichens — Lichexplor</title>
-    <meta name="description" content="Au printemps 2022, Ines Cherif observe les lichens qui colonisent les monuments de Carthage, en Tunisie : cercles concentriques, lichens noirs gélatineux, orange et vert presque fluorescent." />
+    <title>Carthage appartient aussi aux lichens | Lichexplor | Inès Cherif</title>
+    <meta name="description" content="Au printemps 2022, Inès Cherif observe les lichens qui colonisent les monuments de Carthage, en Tunisie : cercles concentriques, lichens noirs gélatineux, orange et vert presque fluorescent." />
     <meta name="theme-color" content="#000000" />
-    <meta property="og:title" content="Carthage appartient aussi aux lichens" />
-    <meta property="og:image" content="/images/actualites/carthage/carthage-10.jpg" />
+    <link rel="canonical" href="https://inescherif.ca/fr/actualites/carthage/" />
+    <link rel="alternate" hreflang="en" href="https://inescherif.ca/news/carthage/" />
+    <link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/actualites/carthage/" />
+    <link rel="alternate" hreflang="x-default" href="https://inescherif.ca/news/carthage/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Lichexplor | Inès Cherif" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:locale:alternate" content="en_CA" />
+    <meta property="og:url" content="https://inescherif.ca/fr/actualites/carthage/" />
+    <meta property="og:title" content="Carthage appartient aussi aux lichens | Lichexplor | Inès Cherif" />
+    <meta property="og:description" content="Au printemps 2022, Inès Cherif observe les lichens qui colonisent les monuments de Carthage, en Tunisie : cercles concentriques, lichens noirs gélatineux, orange et vert presque fluorescent." />
+    <meta property="og:image" content="https://inescherif.ca/images/actualites/carthage/carthage-10.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'" />
@@ -18,7 +29,7 @@
   <body>
     <header class="site-header">
       <div class="site-header__bar">
-        <a class="brand" href="/" aria-label="Ines Cherif — accueil">
+        <a class="brand" href="/fr/" aria-label="Ines Cherif — accueil">
           <span class="brand__first">Ines</span> <span class="brand__last">Cherif</span>
         </a>
 
@@ -29,25 +40,35 @@
 
         <nav class="nav" id="nav-principale" aria-label="Navigation principale" data-menu>
           <ul class="nav__list">
-            <li style="--i: 0"><a href="/#accueil">Accueil</a></li>
-            <li style="--i: 1"><a href="/#presentation">Présentation</a></li>
-            <!-- Recherches : menu déroulant sur grand écran, groupe toujours ouvert dans le menu plein écran. -->
-            <li style="--i: 2"><a href="/#actualites">Fil d’actualité</a></li>
+            <li style="--i: 0"><a href="/fr/#accueil">Accueil</a></li>
+            <li style="--i: 1"><a href="/fr/#presentation">Présentation</a></li>
+            <li style="--i: 2"><a href="/fr/#actualites">Fil d’actualité</a></li>
+            <!-- Menus déroulants sur grand écran, groupes toujours ouverts dans le menu plein écran. -->
             <li style="--i: 3" class="nav__group" data-nav-group>
-              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
-                Recherches
+              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-explorations" data-nav-group-toggle>
+                Explorations artistiques
                 <!-- Icône : Tabler Icons (MIT), chevron-down -->
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
               </button>
-              <ul class="nav__sub" id="nav-recherches">
-                <li><a href="/#photographies">Photographies macroscopiques</a></li>
-                <li><a href="/#carnet">Carnet de dessins</a></li>
-                <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
-                <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
+              <ul class="nav__sub" id="nav-explorations">
+                <li><a href="/fr/#photographies">Photographies macroscopiques</a></li>
+                <li><a href="/fr/#carnet">Carnet de dessins</a></li>
               </ul>
             </li>
-            <li style="--i: 4"><a href="/#a-propos">À propos</a></li>
-            <li style="--i: 5" class="nav__contact"><a href="/#contact">Contact</a></li>
+            <li style="--i: 4" class="nav__group" data-nav-group>
+              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
+                Explorer mes recherches
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
+              </button>
+              <ul class="nav__sub" id="nav-recherches">
+                <li><a href="/fr/#experimentations">Expérimentations</a></li>
+                <li><a href="/fr/recherches/maquettes/">Maquettes 3D</a></li>
+                <li><a href="/fr/recherches/materiaux-vivants/">Matériaux vivants</a></li>
+              </ul>
+            </li>
+            <li style="--i: 5"><a href="/fr/#a-propos">À propos</a></li>
+            <li style="--i: 6" class="nav__contact"><a href="#contact">Contact / Collaborer</a></li>
+            <li style="--i: 7" class="nav__lang"><a href="/news/carthage/" hreflang="en" lang="en" aria-label="English version">EN</a></li>
           </ul>
         </nav>
       </div>
@@ -58,7 +79,7 @@
       <!-- Article du fil d'actualité : bannière, texte complet, note, puis toutes les photos (agrandissement au clic). -->
       <article class="article" aria-labelledby="article-titre" data-gallery>
         <header class="article-head">
-          <a class="article-back" href="/#actualites">
+          <a class="article-back" href="/fr/#actualites">
             <!-- Icône : Tabler Icons (MIT), arrow-left -->
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
             Fil d’actualité
@@ -69,7 +90,9 @@
         </header>
 
         <figure class="article-cover">
-          <img src="/images/actualites/carthage/carthage-10.jpg" alt="Fragment de monument couvert de lichens et de mousses sur le site archéologique" width="1050" height="1400" fetchpriority="high" decoding="async" />
+          <button class="plate__button" type="button" data-shot data-full="/images/actualites/carthage/carthage-10-2x.jpg" aria-label="Agrandir la photographie de couverture">
+            <img src="/images/actualites/carthage/carthage-10.jpg" srcset="/images/actualites/carthage/carthage-10.jpg 1050w, /images/actualites/carthage/carthage-10-1600.jpg 1600w, /images/actualites/carthage/carthage-10-2x.jpg 2100w" sizes="100vw" alt="Fragment de monument couvert de lichens et de mousses sur le site archéologique" width="1050" height="1400" fetchpriority="high" decoding="async" />
+          </button>
         </figure>
 
         <div class="article-text" data-reveal>
@@ -217,7 +240,7 @@
         </p>
 
         <p class="article-end">
-          <a class="article-back" href="/#actualites">
+          <a class="article-back" href="/fr/#actualites">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
             Retour au fil d’actualité
           </a>
@@ -229,6 +252,13 @@
       <div class="footer__top" data-reveal>
         <h2 class="footer__title" id="contact-titre">Contact</h2>
         <a class="footer__mail" href="mailto:inescherifdesign@gmail.com">inescherifdesign@gmail.com</a>
+        <p class="footer__actions">
+          <!-- Icône : Tabler Icons (MIT), brand-linkedin -->
+          <a class="footer__linkedin" href="https://www.linkedin.com/in/ines-cherif-1941b5262ch/" target="_blank" rel="noopener" aria-label="Profil LinkedIn d’Ines Cherif (nouvel onglet)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg>
+            <span>LinkedIn</span>
+          </a>
+        </p>
       </div>
 
       <div class="footer__grid">
@@ -253,7 +283,7 @@
             <dt>LinkedIn</dt>
             <dd>
               <!-- Icône : Tabler Icons (MIT), brand-linkedin -->
-              <a class="footer__social" href="https://www.linkedin.com/in/ines-cherif-a7126252/" target="_blank" rel="noopener" aria-label="Ines Cherif sur LinkedIn (nouvel onglet)">
+              <a class="footer__social" href="https://www.linkedin.com/in/ines-cherif-1941b5262ch/" target="_blank" rel="noopener" aria-label="Ines Cherif sur LinkedIn (nouvel onglet)">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z" /></svg>
                 <span>Ines Cherif</span>
               </a>
@@ -264,12 +294,13 @@
         <nav class="footer__nav" aria-label="Plan du site">
           <p class="footer__label">Explorer</p>
           <ul>
-            <li><a href="/#presentation">Présentation</a></li>
-            <li><a href="/#actualites">Fil d’actualité</a></li>
-            <li><a href="/#photographies">Photographies macroscopiques</a></li>
-            <li><a href="/#carnet">Carnet de dessins</a></li>
-            <li><a href="/recherches/maquettes/">Maquettes 3D</a></li>
-            <li><a href="/recherches/materiaux-vivants/">Matériaux vivants</a></li>
+            <li><a href="/fr/#presentation">Présentation</a></li>
+            <li><a href="/fr/#actualites">Fil d’actualité</a></li>
+            <li><a href="/fr/#explorations-artistiques">Explorations artistiques</a></li>
+            <li><a href="/fr/#experimentations">Expérimentations</a></li>
+            <li><a href="/fr/recherches/maquettes/">Maquettes 3D</a></li>
+            <li><a href="/fr/recherches/materiaux-vivants/">Matériaux vivants</a></li>
+            <li><a href="/news/carthage/" hreflang="en" lang="en">English version</a></li>
           </ul>
         </nav>
       </div>

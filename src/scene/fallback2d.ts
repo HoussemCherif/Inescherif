@@ -17,7 +17,9 @@ export function renderFallback(container: HTMLElement, hazeColor: string, topIns
   canvas.setAttribute('role', 'img');
   canvas.setAttribute(
     'aria-label',
-    'Sculpture numérique de lichen composée de milliers de particules vert-de-gris, olive et ocre (image fixe).',
+    document.documentElement.lang.startsWith('fr')
+      ? 'Sculpture numérique de lichen composée de milliers de particules vert-de-gris, olive et ocre (image fixe).'
+      : 'Digital lichen sculpture made of thousands of verdigris, olive and ochre particles (still image).',
   );
   container.appendChild(canvas);
 

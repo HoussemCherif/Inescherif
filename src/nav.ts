@@ -1,7 +1,9 @@
 /**
- * Navigation commune à toutes les pages : menu plein écran sur petit écran,
- * menu déroulant « Recherches » sur grand écran, liens d'attente inactifs.
+ * Navigation commune à toutes les pages (anglais et français) : menu plein écran sur petit écran,
+ * menus déroulants « Explorations artistiques » et « Explorer mes recherches » sur grand écran.
  */
+
+const isFrench = document.documentElement.lang.startsWith('fr');
 
 // Les liens d'attente ne doivent pas faire sauter la page vers le haut.
 document.querySelectorAll<HTMLAnchorElement>('a[data-placeholder]').forEach((link) => {
@@ -12,13 +14,13 @@ document.querySelectorAll<HTMLAnchorElement>('a[data-placeholder]').forEach((lin
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const menuToggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const menuLabel = menuToggle?.querySelector('[data-menu-label]') ?? null;
-const wideNav = window.matchMedia('(min-width: 900px)');
+const wideNav = window.matchMedia('(min-width: 1280px)');
 
 function setMenu(open: boolean): void {
   if (!menu || !menuToggle) return;
   menu.classList.toggle('is-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
-  if (menuLabel) menuLabel.textContent = open ? 'Fermer' : 'Menu';
+  if (menuLabel) menuLabel.textContent = open ? (isFrench ? 'Fermer' : 'Close') : 'Menu';
   if (open) document.documentElement.dataset.menuOpen = '';
   else delete document.documentElement.dataset.menuOpen;
 }
@@ -35,32 +37,40 @@ document.addEventListener('keydown', (event) => {
 });
 wideNav.addEventListener('change', (event) => {
   if (event.matches) setMenu(false);
-  setGroup(false);
+  closeGroups();
 });
 
-/* « Recherches » : menu déroulant sur grand écran (dans le panneau plein écran, il est toujours ouvert). */
-const navGroup = document.querySelector<HTMLElement>('[data-nav-group]');
-const navGroupToggle = navGroup?.querySelector<HTMLButtonElement>('[data-nav-group-toggle]') ?? null;
+/* Menus déroulants sur grand écran (dans le panneau plein écran, ils sont toujours ouverts). */
+const navGroups = [...document.querySelectorAll<HTMLElement>('[data-nav-group]')];
 
-function setGroup(open: boolean): void {
-  if (!navGroup || !navGroupToggle) return;
-  navGroup.classList.toggle('is-open', open);
-  navGroupToggle.setAttribute('aria-expanded', String(open));
+function setGroup(group: HTMLElement, open: boolean): void {
+  group.classList.toggle('is-open', open);
+  group.querySelector('[data-nav-group-toggle]')?.setAttribute('aria-expanded', String(open));
 }
 
-navGroupToggle?.addEventListener('click', () => {
-  if (wideNav.matches) setGroup(!navGroup?.classList.contains('is-open'));
+function closeGroups(except?: HTMLElement): void {
+  navGroups.forEach((group) => group !== except && setGroup(group, false));
+}
+
+navGroups.forEach((group) => {
+  const toggle = group.querySelector<HTMLButtonElement>('[data-nav-group-toggle]');
+  toggle?.addEventListener('click', () => {
+    if (!wideNav.matches) return;
+    closeGroups(group);
+    setGroup(group, !group.classList.contains('is-open'));
+  });
+  group.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setGroup(group, false);
+  });
+  group.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && group.classList.contains('is-open')) {
+      event.stopPropagation();
+      setGroup(group, false);
+      toggle?.focus();
+    }
+  });
 });
-navGroup?.addEventListener('click', (event) => {
-  if ((event.target as Element).closest('a')) setGroup(false);
-});
+
 document.addEventListener('click', (event) => {
-  if (navGroup && !navGroup.contains(event.target as Node)) setGroup(false);
-});
-navGroup?.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navGroup.classList.contains('is-open')) {
-    event.stopPropagation();
-    setGroup(false);
-    navGroupToggle?.focus();
-  }
+  navGroups.forEach((group) => !group.contains(event.target as Node) && setGroup(group, false));
 });

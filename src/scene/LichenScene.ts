@@ -111,7 +111,9 @@ export class LichenScene {
     this.canvas.setAttribute('role', 'img');
     this.canvas.setAttribute(
       'aria-label',
-      "Sculpture numérique de lichen : des milliers de particules vert-de-gris, olive et ocre forment une masse foliacée qui flotte et tourne lentement.",
+      document.documentElement.lang.startsWith('fr')
+      ? "Sculpture numérique de lichen : des milliers de particules vert-de-gris, olive et ocre forment une masse foliacée qui flotte et tourne lentement."
+      : "Digital lichen sculpture: thousands of verdigris, olive and ochre particles form a leafy mass that floats and slowly turns.",
     );
 
     // Lève une exception si WebGL est indisponible : l'appelant affiche alors le repli.

@@ -10,13 +10,17 @@ export default defineConfig({
     target: 'es2020',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
-    // Site à plusieurs pages : l'accueil, chaque article du fil d'actualité et les sous-rubriques de recherche.
+    // Site à plusieurs pages, en anglais (racine) et en français (/fr/) : accueil, articles et sous-rubriques de recherche.
     rollupOptions: {
       input: {
         main: 'index.html',
-        carthage: 'actualites/carthage/index.html',
-        maquettes: 'recherches/maquettes/index.html',
-        materiaux: 'recherches/materiaux-vivants/index.html',
+        carthage: 'news/carthage/index.html',
+        models: 'research/3d-models/index.html',
+        materials: 'research/living-materials/index.html',
+        fr: 'fr/index.html',
+        frCarthage: 'fr/actualites/carthage/index.html',
+        frMaquettes: 'fr/recherches/maquettes/index.html',
+        frMateriaux: 'fr/recherches/materiaux-vivants/index.html',
       },
     },
   },

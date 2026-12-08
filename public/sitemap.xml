@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://inescherif.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/news/carthage/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/news/carthage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/actualites/carthage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/news/carthage/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/actualites/carthage/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/news/carthage/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/actualites/carthage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/news/carthage/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/research/3d-models/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/3d-models/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/maquettes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/research/3d-models/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/recherches/maquettes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/3d-models/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/maquettes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/research/3d-models/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/research/living-materials/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/living-materials/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/materiaux-vivants/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/research/living-materials/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/recherches/materiaux-vivants/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/living-materials/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/materiaux-vivants/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/research/living-materials/" />
+  </url>
+</urlset>

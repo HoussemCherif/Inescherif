@@ -3,5 +3,37 @@
   "framework": "vite",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/actualites/carthage",
+      "destination": "/fr/actualites/carthage/",
+      "permanent": true
+    },
+    {
+      "source": "/actualites/carthage/",
+      "destination": "/fr/actualites/carthage/",
+      "permanent": true
+    },
+    {
+      "source": "/recherches/maquettes",
+      "destination": "/fr/recherches/maquettes/",
+      "permanent": true
+    },
+    {
+      "source": "/recherches/maquettes/",
+      "destination": "/fr/recherches/maquettes/",
+      "permanent": true
+    },
+    {
+      "source": "/recherches/materiaux-vivants",
+      "destination": "/fr/recherches/materiaux-vivants/",
+      "permanent": true
+    },
+    {
+      "source": "/recherches/materiaux-vivants/",
+      "destination": "/fr/recherches/materiaux-vivants/",
+      "permanent": true
+    }
+  ]
 }

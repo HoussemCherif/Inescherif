@@ -40,6 +40,8 @@ if (dialog && allShots.length && typeof dialog.showModal === 'function') {
   const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
   const count = dialog.querySelector<HTMLElement>('[data-lightbox-count]')!;
   const title = dialog.querySelector<HTMLElement>('[data-lightbox-title]')!;
+  const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+  const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
   let index = 0;
   let opener: HTMLButtonElement | null = null;
 
@@ -56,7 +58,11 @@ if (dialog && allShots.length && typeof dialog.showModal === 'function') {
       if (shots[index] === shot) img.src = full.src;
     };
     full.src = shot.dataset.full ?? '';
-    count.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+    // Image seule (portrait, couverture…) : ni flèches ni compteur.
+    const single = shots.length < 2;
+    prevBtn?.toggleAttribute('hidden', single);
+    nextBtn?.toggleAttribute('hidden', single);
+    count.textContent = single ? '' : `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
     title.textContent = shot.dataset.title ?? '';
   };
 
@@ -70,8 +76,8 @@ if (dialog && allShots.length && typeof dialog.showModal === 'function') {
     }),
   );
 
-  dialog.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(index - 1));
-  dialog.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(index + 1));
+  prevBtn?.addEventListener('click', () => show(index - 1));
+  nextBtn?.addEventListener('click', () => show(index + 1));
   dialog.querySelector('[data-lightbox-close]')?.addEventListener('click', () => dialog.close());
 
   // Clic sur le fond (hors de l'image et des boutons) : fermeture.

@@ -126,7 +126,7 @@ html[data-menu-open] {
 .nav__list {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 2.6vw, 56px);
+  gap: clamp(16px, 1.9vw, 48px);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -139,7 +139,20 @@ html[data-menu-open] {
 
 /* Contact détaché du reste, comme un appel à l'action. */
 .nav__contact {
-  margin-left: clamp(10px, 2.6vw, 56px);
+  margin-left: clamp(8px, 1.6vw, 40px);
+}
+
+/* Changement de langue (EN / FR) : discret, après Contact. */
+.nav__lang a {
+  font-size: clamp(12px, 0.85vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.nav__lang a:hover,
+.nav__lang a:focus-visible {
+  color: var(--ink);
 }
 
 .nav a {
@@ -249,7 +262,7 @@ html[data-menu-open] {
     transform 0.35s var(--ease-out);
 }
 
-@media (hover: hover) and (min-width: 900px) {
+@media (hover: hover) and (min-width: 1280px) {
   .nav__group:hover .nav__sub {
     opacity: 1;
     visibility: visible;
@@ -389,6 +402,22 @@ html[data-menu-open] {
   color: var(--ink);
   text-shadow: 0 1px 18px rgb(0 0 0 / 0.65);
   animation: rise-in 1.3s var(--ease-out) 1.7s both;
+}
+
+/* Description : une ligne-titre en gras, puis la phrase en italique. */
+.hero__intro-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero__intro-text {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 0.78em;
+  font-style: italic;
+  color: var(--ink-soft);
 }
 
 /* Flèche fine en bas à gauche. */
@@ -772,6 +801,47 @@ html:not([data-render]) .overview__rule {
   color: var(--ink-soft);
 }
 
+/* ---------- Explorations artistiques : photographies et carnet de dessins ---------- */
+
+.explorations__part + .explorations__part {
+  margin-top: clamp(80px, 13vh, 170px);
+}
+
+.part-head {
+  display: grid;
+  grid-template-columns: calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px))) minmax(0, 1fr);
+  align-items: baseline;
+  margin-bottom: clamp(32px, 5vh, 64px);
+  padding-top: clamp(18px, 2.6vh, 32px);
+  border-top: 1px solid var(--line);
+}
+
+.part-head__title {
+  margin: 0;
+  padding-right: 24px;
+  font-size: clamp(24px, 2.6vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.part-head__intro {
+  max-width: 34em;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(16px, 1.45vw, 34px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .part-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
 /* ---------- Expérimentations ---------- */
 
 /* Laboratoire domestique : le microscope à gauche, les deux sous-rubriques empilées à droite. */
@@ -890,6 +960,20 @@ html:not([data-render]) .overview__rule {
 
 .work__media > .plate__button {
   height: 100%;
+}
+
+/* Prototypes : le bouton d'agrandissement garde la mise en page du rendu (image centrée sur son fond). */
+.work__media--render > .plate__button,
+.work__media--light > .plate__button {
+  display: grid;
+  place-items: center;
+  background: none;
+}
+
+.work__media--render > .plate__button img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
 }
 
 .mr-grid {
@@ -1360,12 +1444,9 @@ html:not([data-render]) .overview__rule {
 
 /* ---------- À propos ---------- */
 
-/* Fond vert lichen, relevé sur le tronc de la photo (lichens sur l'écorce) ; textes clairs. */
+/* Fond noir, comme le reste du site (l'ancien fond vert a été retiré). */
 .about {
-  --ink-soft: #eef0e2;
-  --ink-muted: rgb(255 255 255 / 0.78);
   padding-bottom: clamp(40px, 6vh, 72px);
-  background: #62683b;
 }
 
 /* Le pied de page Contact suit directement À propos : marge du haut réduite. */
@@ -1389,6 +1470,10 @@ main:has(> .about:last-child) + .site-footer {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.about__photo .plate__button {
+  background: none;
 }
 
 .about__text {
@@ -1466,6 +1551,53 @@ main:has(> .about:last-child) + .site-footer {
 .footer__mail:hover::after,
 .footer__mail:focus-visible::after {
   transform: scaleX(0.3);
+}
+
+/* Bouton LinkedIn, bien visible sous l'adresse courriel. */
+.footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: clamp(24px, 3.4vh, 44px);
+}
+
+.footer__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.75em 1.4em;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-size: clamp(15px, 1.15vw, 24px);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color 0.45s var(--ease-out),
+    color 0.45s var(--ease-out);
+}
+
+.footer__linkedin svg {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer__linkedin:hover,
+.footer__linkedin:focus-visible {
+  background: var(--ink);
+  color: var(--paper-deep);
+}
+
+.footer__linkedin:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
 }
 
 .footer__grid {
@@ -1841,7 +1973,7 @@ html[data-lightbox-open] {
 
 /* ---------- Navigation repliée (petits écrans) ---------- */
 
-@media (max-width: 899px) {
+@media (max-width: 1279px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -2112,4 +2244,14 @@ html[data-lightbox-open] {
   .lightbox[open] {
     animation: none;
   }
+}
+
+/* Couverture d'article agrandissable : le bouton remplit le cadre 21:9. */
+.article-cover .plate__button {
+  height: 100%;
+}
+
+/* Image seule dans la visionneuse : pas de flèches. */
+.lightbox__btn[hidden] {
+  display: none;
 }
