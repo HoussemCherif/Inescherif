@@ -11,6 +11,7 @@
  * La structure ne dépend que de la graine : seul le nombre de particules change
  * selon la puissance de l'appareil, la forme reste identique.
  */
+import { buildHyphae, type HyphaeData } from './hyphae';
 import { createRng, createSimplex3, fbm3 } from './noise';
 
 export interface LichenData {
@@ -27,6 +28,8 @@ export interface LichenData {
   params: Float32Array;
   /** Demi-étendues de la boîte englobante, après recentrage. */
   extent: { x: number; y: number; z: number };
+  /** Réseau d'hyphes intérieur et liaison de chaque particule à ce réseau. */
+  hyphae: HyphaeData;
 }
 
 type V3 = [number, number, number];
@@ -500,13 +503,27 @@ export function generateLichen(count: number, seed = 7): LichenData {
     return out;
   };
 
+  const finalPositions = permute(positions, 3);
+
+  // ---- Hyphes : réseau intérieur (même recentrage que la matière) ----------
+  const hyphae = buildHyphae(
+    (t, phi, shell) => {
+      const p = bodyPoint(t, phi, shell).p;
+      return [p[0] - cx, p[1] - cy, p[2] - cz];
+    },
+    createRng(seed * 31 + 404),
+    finalPositions,
+    count,
+  );
+
   return {
     count,
-    positions: permute(positions, 3),
+    positions: finalPositions,
     starts: permute(starts, 3),
     normals: permute(normals, 3),
     colors: permute(colors, 3),
     params: permute(params, 4),
     extent: { x: (maxX - minX) / 2, y: (maxY - minY) / 2, z: (maxZ - minZ) / 2 },
+    hyphae,
   };
 }

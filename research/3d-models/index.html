@@ -17,8 +17,12 @@
     <meta property="og:url" content="https://inescherif.ca/research/3d-models/" />
     <meta property="og:title" content="3D Models | Lichexplor | Inès Cherif" />
     <meta property="og:description" content="3D models by Inès Cherif: modelled prototypes inspired by the forms of lichens." />
-    <meta property="og:image" content="https://inescherif.ca/images/prototype-02.jpg" />
+    <meta property="og:image" content="https://inescherif.ca/images/og/lichexplor.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lichexplor: animated 3D lichen sculpture on a black background" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://inescherif.ca/images/og/lichexplor.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'" />
@@ -38,37 +42,32 @@
           <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
         </button>
 
+        <!-- Rubriques numérotées 01 à 05 ; chaque numéro mène à sa page (ou à sa section de l'accueil). -->
         <nav class="nav" id="nav-principale" aria-label="Main navigation" data-menu>
           <ul class="nav__list">
-            <li style="--i: 0"><a href="/#home">Home</a></li>
-            <li style="--i: 1"><a href="/#overview">Overview</a></li>
-            <li style="--i: 2"><a href="/#news">News</a></li>
-            <!-- Dropdown menus on wide screens, always open in the full-screen menu. -->
+            <li style="--i: 0"><a href="/">Home</a></li>
+            <li style="--i: 1"><a href="/#overview"><span class="nav__num">01</span> Overview</a></li>
+            <li style="--i: 2"><a href="/#news"><span class="nav__num">02</span> News</a></li>
+            <!-- Menu déroulant sur grand écran (survol, clic sur la flèche, clavier) ; toujours ouvert dans le menu plein écran. -->
             <li style="--i: 3" class="nav__group" data-nav-group>
-              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-explorations" data-nav-group-toggle>
-                Artistic Explorations
-                <!-- Icon: Tabler Icons (MIT), chevron-down -->
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
-              </button>
+              <div class="nav__group-head">
+                <a href="/#creative-explorations"><span class="nav__num">03</span> Creative Explorations</a>
+                <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-explorations" aria-label="Creative Explorations: show the sections" data-nav-group-toggle>
+                  <!-- Icône : Tabler Icons (MIT), chevron-down -->
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
+                </button>
+              </div>
               <ul class="nav__sub" id="nav-explorations">
-                <li><a href="/#photography">Macro photography</a></li>
-                <li><a href="/#drawings">Drawing notebook</a></li>
-              </ul>
-            </li>
-            <li style="--i: 4" class="nav__group" data-nav-group>
-              <button class="nav__group-toggle" type="button" aria-expanded="false" aria-controls="nav-recherches" data-nav-group-toggle>
-                Explore my research
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6l6 -6" /></svg>
-              </button>
-              <ul class="nav__sub" id="nav-recherches">
+                <li><a href="/explorations/photography/">Macro photography</a></li>
+                <li><a href="/explorations/drawings/">Drawing notebook</a></li>
                 <li><a href="/#experiments">Experiments</a></li>
-                <li><a href="/research/3d-models/">3D models</a></li>
+                <li><a href="/research/3d-models/" aria-current="page">3D models</a></li>
                 <li><a href="/research/living-materials/">Living materials</a></li>
               </ul>
             </li>
-            <li style="--i: 5"><a href="/#about">About</a></li>
-            <li style="--i: 6" class="nav__contact"><a href="#contact">Contact / Collaborate</a></li>
-            <li style="--i: 7" class="nav__lang"><a href="/fr/recherches/maquettes/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>
+            <li style="--i: 4" class="nav__soon"><a href="/learning-workshops/"><span class="nav__num">04</span> Learning &amp; Workshops <span class="nav__tag">Under construction</span></a></li>
+            <li style="--i: 5" class="nav__contact"><a href="/about/"><span class="nav__num">05</span> About &amp; Opportunities</a></li>
+            <li style="--i: 6" class="nav__lang"><a href="/fr/recherches/maquettes/" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>
           </ul>
         </nav>
       </div>
@@ -127,6 +126,7 @@
 
     <footer class="site-footer" id="contact" aria-labelledby="contact-titre">
       <div class="footer__top" data-reveal>
+        <a class="section-index" href="#contact">06</a>
         <h2 class="footer__title" id="contact-titre">Contact</h2>
         <a class="footer__mail" href="mailto:inescherifdesign@gmail.com">inescherifdesign@gmail.com</a>
         <p class="footer__actions">
@@ -171,12 +171,15 @@
         <nav class="footer__nav" aria-label="Site map">
           <p class="footer__label">Explore</p>
           <ul>
-            <li><a href="/#overview">Overview</a></li>
-            <li><a href="/#news">News</a></li>
-            <li><a href="/#artistic-explorations">Artistic Explorations</a></li>
-            <li><a href="/#experiments">Experiments</a></li>
+            <li><a href="/#overview">01 Overview</a></li>
+            <li><a href="/#news">02 News</a></li>
+            <li><a href="/#creative-explorations">03 Creative Explorations</a></li>
+            <li><a href="/explorations/photography/">Macro photography</a></li>
+            <li><a href="/explorations/drawings/">Drawing notebook</a></li>
             <li><a href="/research/3d-models/">3D models</a></li>
             <li><a href="/research/living-materials/">Living materials</a></li>
+            <li><a href="/learning-workshops/">04 Learning &amp; Workshops</a></li>
+            <li><a href="/about/">05 About &amp; Opportunities</a></li>
             <li><a href="/fr/recherches/maquettes/" hreflang="fr" lang="fr">Version française</a></li>
           </ul>
         </nav>

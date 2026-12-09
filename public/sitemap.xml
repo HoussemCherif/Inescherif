@@ -25,6 +25,30 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/news/carthage/" />
   </url>
   <url>
+    <loc>https://inescherif.ca/explorations/photography/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/explorations/photography/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/explorations/photographies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/explorations/photography/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/explorations/photographies/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/explorations/photography/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/explorations/photographies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/explorations/photography/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/explorations/drawings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/explorations/drawings/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/explorations/dessins/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/explorations/drawings/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/explorations/dessins/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/explorations/drawings/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/explorations/dessins/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/explorations/drawings/" />
+  </url>
+  <url>
     <loc>https://inescherif.ca/research/3d-models/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/3d-models/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/maquettes/" />
@@ -47,5 +71,29 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/research/living-materials/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/recherches/materiaux-vivants/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/research/living-materials/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/learning-workshops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/learning-workshops/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/apprentissage-ateliers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/learning-workshops/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/apprentissage-ateliers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/learning-workshops/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/apprentissage-ateliers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/learning-workshops/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/a-propos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/about/" />
+  </url>
+  <url>
+    <loc>https://inescherif.ca/fr/a-propos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://inescherif.ca/about/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://inescherif.ca/fr/a-propos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://inescherif.ca/about/" />
   </url>
 </urlset>

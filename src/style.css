@@ -2255,3 +2255,441 @@ html[data-lightbox-open] {
 .lightbox__btn[hidden] {
   display: none;
 }
+
+/* =====================================================================
+   Décembre 2026 : rubriques numérotées, Explorations créatives, pages
+   Apprentissage et ateliers et À propos et opportunités, hyphes.
+   ===================================================================== */
+
+/* ---------- Navigation numérotée ---------- */
+
+/* Numéro de rubrique (01 à 05) devant chaque intitulé. */
+.nav__num {
+  margin-right: 0.1em;
+  font-size: 0.66em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  vertical-align: 0.18em;
+  color: var(--ink-muted);
+  transition: color 0.4s var(--ease-out);
+}
+
+.nav a:hover .nav__num,
+.nav a:focus-visible .nav__num,
+.nav a[aria-current='page'] .nav__num {
+  color: var(--ink);
+}
+
+/* « 03 Explorations créatives » : l'intitulé mène à la section, la flèche ouvre le menu. */
+.nav__group-head {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav__group-toggle {
+  padding: 8px 2px;
+}
+
+/* « En construction » : petite mention sous l'intitulé, sans élargir la navigation. */
+.nav__tag {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+@media (max-width: 1279px) {
+  /* Dans le menu plein écran, « Explorations créatives » est une rubrique comme les autres, ses pages listées dessous. */
+  .nav__group-toggle {
+    display: none;
+  }
+
+  .nav__tag {
+    position: static;
+    display: inline-block;
+    margin-left: 10px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 10px;
+    vertical-align: 0.4em;
+  }
+}
+
+/* ---------- Numéros de section : liens vers la section ou la page ---------- */
+
+a.section-index {
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color 0.4s var(--ease-out);
+}
+
+a.section-index:hover,
+a.section-index:focus-visible {
+  color: var(--ink);
+}
+
+a.section-index:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Premier écran : présentation et invitation à tirer les hyphes ---------- */
+
+.hero__intro-body {
+  display: block;
+  max-width: 36em;
+  margin-top: 0.85em;
+  font-size: max(14px, 0.56em);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.hero__hint {
+  position: absolute;
+  left: calc(max(3vw, env(safe-area-inset-left, 0px)) + clamp(30px, 2.4vw, 64px) + 22px);
+  bottom: max(26px, 3.8vh);
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(52.6vw - max(3vw, env(safe-area-inset-left, 0px)) - clamp(30px, 2.4vw, 64px) - 56px);
+  margin: 0;
+  font-size: clamp(11px, 0.72vw, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  pointer-events: none;
+  animation: rise-in 1.3s var(--ease-out) 4.4s both;
+}
+
+[data-hyphae] .hero__hint {
+  display: flex;
+}
+
+[data-loading] .hero__hint {
+  animation-play-state: paused;
+}
+
+/* Pendant qu'on tire une hyphe : l'invitation s'efface, aucun texte ne se sélectionne. */
+/* (Sur les enfants : l'animation d'entrée du bloc garde la main sur son opacité.) */
+.hero__hint > * {
+  transition: opacity 0.5s var(--ease-out);
+}
+
+[data-hypha-drag] .hero__hint > * {
+  opacity: 0;
+}
+
+[data-hypha-drag],
+[data-hypha-drag] * {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing !important;
+}
+
+.hero {
+  -webkit-touch-callout: none;
+}
+
+.hero__hint-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #efe9d2;
+  animation: hint-pulse 2.2s ease-out infinite;
+}
+
+.hero__hint-text--touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hero__hint-text--pointer {
+    display: none;
+  }
+
+  .hero__hint-text--touch {
+    display: inline;
+  }
+}
+
+@keyframes hint-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(239 233 210 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgb(239 233 210 / 0);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__intro-body {
+    font-size: 13px;
+  }
+
+  .hero__hint {
+    left: calc(max(var(--gutter-x), env(safe-area-inset-left, 0px)) + 30px + 18px);
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 2 * var(--gutter-x) - 48px);
+    font-size: 10px;
+  }
+}
+
+/* ---------- Explorations créatives : sélections et « See More » ---------- */
+
+/* Sélection de dessins sur une rangée de hauteur égale : largeur proportionnelle au format, jamais recadré. */
+.plates--row {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.4vw, 28px);
+  columns: auto;
+}
+
+.plates--row .plate {
+  flex: var(--ratio, 0.7) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .plates--row {
+    display: block;
+    columns: 2;
+  }
+
+  .plates--row .plate {
+    margin-bottom: 12px;
+  }
+}
+
+.see-more {
+  display: flex;
+  justify-content: flex-end;
+  margin: clamp(24px, 3.5vh, 44px) 0 0;
+}
+
+/* Bouton-lien en pastille (« See More », « Get in touch »). */
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 22px 13px 26px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: clamp(14px, 1vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    background-color 0.4s var(--ease-out),
+    color 0.4s var(--ease-out);
+}
+
+.pill-link svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.pill-link:hover,
+.pill-link:focus-visible {
+  background: var(--ink);
+  color: #000;
+}
+
+.pill-link:hover svg,
+.pill-link:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.pill-link:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- 04 et 05 sur l'accueil : deux grandes cartes vers leurs pages ---------- */
+
+.next {
+  padding-top: 0;
+}
+
+.next__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-link {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 18px;
+  height: 100%;
+  min-height: clamp(220px, 30vh, 340px);
+  padding: clamp(22px, 2.4vw, 40px);
+  border: 1px solid rgb(255 255 255 / 0.3);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    border-color 0.5s var(--ease-out),
+    background-color 0.5s var(--ease-out);
+}
+
+.next-link__index {
+  font-size: clamp(12px, 0.85vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.next-link__title {
+  max-width: 12ch;
+  font-size: clamp(28px, 3.2vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.next-link__text {
+  max-width: 28em;
+  padding-right: 48px;
+  font-family: var(--font-text);
+  font-size: clamp(15px, 1.1vw, 22px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.next-link svg {
+  position: absolute;
+  right: clamp(16px, 1.6vw, 28px);
+  bottom: clamp(16px, 1.6vw, 28px);
+  width: clamp(20px, 1.6vw, 28px);
+  height: clamp(20px, 1.6vw, 28px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.next-link:hover,
+.next-link:focus-visible {
+  border-color: #fff;
+  background: #0d0d0d;
+}
+
+.next-link:hover svg,
+.next-link:focus-visible svg {
+  transform: translateX(4px);
+}
+
+.next-link:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .next__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Pages de collection, Apprentissage et ateliers, À propos et opportunités ---------- */
+
+.page-lead {
+  max-width: 34em;
+  margin: 0 0 clamp(40px, 7vh, 90px) calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)));
+  font-family: var(--font-text);
+  font-size: clamp(16px, 1.45vw, 34px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .page-lead {
+    margin-left: 0;
+  }
+}
+
+.soon {
+  display: grid;
+  gap: clamp(16px, 2.4vh, 28px);
+  max-width: 34em;
+  margin-left: calc(52.6vw - max(var(--gutter-x), env(safe-area-inset-left, 0px)));
+}
+
+.soon__badge {
+  width: fit-content;
+  margin: 0;
+  padding: 7px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: clamp(11px, 0.78vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.soon__text {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(16px, 1.45vw, 34px);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1024px) {
+  .soon {
+    margin-left: 0;
+  }
+}
+
+.about-page__part + .about-page__part {
+  margin-top: clamp(80px, 13vh, 170px);
+}
+
+.opportunities {
+  display: grid;
+  gap: clamp(20px, 3vh, 32px);
+  justify-items: start;
+}
+
+.opportunities__text {
+  max-width: 30em;
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: clamp(18px, 1.7vw, 38px);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.opportunities__actions {
+  margin: 0;
+}

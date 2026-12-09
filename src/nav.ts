@@ -1,6 +1,6 @@
 /**
  * Navigation commune à toutes les pages (anglais et français) : menu plein écran sur petit écran,
- * menus déroulants « Explorations artistiques » et « Explorer mes recherches » sur grand écran.
+ * menu déroulant « 03 Explorations créatives » sur grand écran (le titre mène à la section, la flèche ouvre le menu).
  */
 
 const isFrench = document.documentElement.lang.startsWith('fr');

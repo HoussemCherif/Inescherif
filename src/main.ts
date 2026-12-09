@@ -91,6 +91,7 @@ function showFallback(): void {
   scene?.destroy();
   scene = null;
   if (!disposeFallback) disposeFallback = renderFallback(stage, readPalette().paper, navInset);
+  document.documentElement.removeAttribute('data-hyphae');
   document.documentElement.dataset.render = 'fallback';
   reveal();
 }
@@ -117,6 +118,7 @@ function boot(): void {
     });
     document.documentElement.dataset.render = 'webgl';
     document.documentElement.dataset.tier = scene.tier.name;
+    syncHyphaeHint();
     syncScene();
     // Révélé après la première image dessinée : l'assemblage démarre pendant que le chargement s'efface.
     requestAnimationFrame(reveal);
@@ -126,7 +128,16 @@ function boot(): void {
   }
 }
 
-motionQuery.addEventListener('change', (event) => scene?.setReducedMotion(event.matches));
+/** L'invitation « tirez les hyphes » n'apparaît que si la sculpture est interactive (WebGL, mouvement autorisé). */
+function syncHyphaeHint(): void {
+  const interactive = !!scene && !motionQuery.matches && params.get('motion') !== 'reduced';
+  document.documentElement.toggleAttribute('data-hyphae', interactive);
+}
+
+motionQuery.addEventListener('change', (event) => {
+  scene?.setReducedMotion(event.matches);
+  syncHyphaeHint();
+});
 
 document.addEventListener('visibilitychange', syncScene);
 

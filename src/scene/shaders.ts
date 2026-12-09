@@ -5,7 +5,9 @@
  * le fragment shader reconstruit la normale de la sphère pour un ombrage réel,
  * ce qui évite d'instancier des dizaines de milliers de maillages.
  * Toute l'animation (assemblage, frémissement, réaction au curseur) se fait sur le GPU.
+ * Les hyphes déforment la matière : chaque particule suit les 4 nœuds du réseau qui la portent.
  */
+import { MAX_NODES } from './hyphae';
 
 
 /**
@@ -42,11 +44,14 @@ uniform float uHazeAmount;
 uniform vec3 uRayOrigin;
 uniform vec3 uRayDir;
 uniform float uHover;
+uniform vec3 uNodeDisp[${MAX_NODES}];
 
 attribute vec3 aStart;
 attribute vec3 aNormal;
 attribute vec3 aColor;
 attribute vec4 aParams;
+attribute vec4 aBind;
+attribute vec4 aWeight;
 
 varying vec3 vColor;
 varying float vLight;
@@ -69,8 +74,14 @@ void main() {
   float t = clamp((uIntro - aParams.y * 1.5) / 2.1, 0.0, 1.0);
   float e = 1.0 - pow(1.0 - t, 3.0);
 
+  // Hyphes tirées par l'utilisateur : la particule suit le déplacement pondéré de ses 4 nœuds.
+  vec3 skin = uNodeDisp[int(aBind.x + 0.5)] * aWeight.x
+            + uNodeDisp[int(aBind.y + 0.5)] * aWeight.y
+            + uNodeDisp[int(aBind.z + 0.5)] * aWeight.z
+            + uNodeDisp[int(aBind.w + 0.5)] * aWeight.w;
+
   // Matière vivante : frémissement des bords de lobes, respiration d'ensemble.
-  vec3 target = position;
+  vec3 target = position + skin;
   float flutter = aParams.w * uMotion * 0.6;
   float w1 = sin(uTime * 0.85 + phase + position.x * 1.7);
   float w2 = sin(uTime * 0.53 + phase * 1.7 + position.y * 2.3);
@@ -200,5 +211,67 @@ void main() {
   // Tramage léger : évite les paliers visibles dans un dégradé aussi doux.
   col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+/**
+ * Hyphes : filaments pâles, en chapelets de petites cellules (comme les cloisons d'une hyphe),
+ * parcourus d'une lente pulsation. Deux passes : l'une masquée par la matière, l'autre en
+ * transparence (« rayons X ») pour deviner le réseau à l'intérieur.
+ */
+const hyphaVertexChunk = /* glsl */ `
+uniform float uTime;
+uniform float uPointScale;
+uniform float uSize;
+uniform float uAlpha;
+uniform float uHoverEdge;
+uniform float uGrabEdge;
+uniform float uXray;
+
+attribute float aEdge;
+attribute float aAlong;
+
+varying float vGlow;
+varying float vAlpha;
+
+void hypha(vec4 mv) {
+  float hot = max(1.0 - step(0.5, abs(aEdge - uHoverEdge)), 1.0 - step(0.5, abs(aEdge - uGrabEdge)));
+  float flow = pow(0.5 + 0.5 * sin(aAlong * 22.0 - uTime * 2.4), 4.0);
+  vGlow = 0.5 + 0.5 * flow + hot * 0.9;
+  vAlpha = uAlpha * (1.0 + hot * uXray * 2.6);
+  gl_PointSize = max(uSize * (1.0 + hot * 0.7) * uPointScale / -mv.z, 1.0);
+}
+`;
+
+export const hyphaVertex = /* glsl */ `
+${hyphaVertexChunk}
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  hypha(mv);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+export const hyphaPointFragment = /* glsl */ `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying float vGlow;
+varying float vAlpha;
+void main() {
+  vec2 c = gl_PointCoord * 2.0 - 1.0;
+  float r2 = dot(c, c);
+  if (r2 > 1.0) discard;
+  float a = 1.0 - smoothstep(0.35, 1.0, r2);
+  gl_FragColor = vec4(uColor * vGlow, a * vAlpha * uOpacity);
+}
+`;
+
+export const hyphaLineFragment = /* glsl */ `
+uniform vec3 uColor;
+uniform float uOpacity;
+varying float vGlow;
+varying float vAlpha;
+void main() {
+  gl_FragColor = vec4(uColor * vGlow, vAlpha * uOpacity);
 }
 `;
